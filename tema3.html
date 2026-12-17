@@ -1,0 +1,92 @@
+<h1>Tema 3 · Docker con un agente</h1>
+<p>Un <strong>agente de programación</strong> (aquí se usa Claude Code) es un programa de inteligencia artificial que no solo responde:
+<strong>lee tus archivos, escribe otros y ejecuta órdenes en la terminal</strong>. Con Docker eso cambia mucho el trabajo:
+el agente escribe el Dockerfile, construye, lee el error, corrige y vuelve a probar.</p>
+<p>Lo que no cambia: <strong>el responsable eres tú</strong>. El agente propone; tú decides qué se ejecuta y compruebas el resultado.
+Por eso hicieron falta los Temas 1 y 2.</p>
+
+<h2>El ciclo de trabajo</h2>
+<p><img src="graficos/04-ciclo-con-agente.svg" alt="Pedir, leer el plan, aprobar órdenes, pedir evidencia y revisar los cambios"></p>
+<ul>
+<li><strong>1. Pedir</strong> con objetivo, límites y forma de comprobar.</li>
+<li><strong>2. Leer el plan</strong> antes de que toque nada.</li>
+<li><strong>3. Aprobar las órdenes</strong> una a una al principio. Leerlas todas.</li>
+<li><strong>4. Pedir evidencia</strong>: la salida real de las órdenes, no «ya funciona».</li>
+<li><strong>5. Revisar los cambios</strong> en los archivos antes de guardarlos en el repositorio.</li>
+</ul>
+
+<h2>Cómo pedir</h2>
+<p>Un pedido corto obliga al agente a adivinar. Compara:</p>
+<blockquote><p><strong>Flojo:</strong> «Dockeriza este proyecto.»</p></blockquote>
+<blockquote><p><strong>Bueno:</strong> «Este proyecto es una API en PHP 8.3 con MySQL. Quiero levantarlo en local con <code>docker compose up -d</code>.
+Antes de escribir nada, lee el proyecto y dime tu plan. Condiciones: versión fija en cada imagen, ninguna contraseña dentro de los archivos
+(usa un <code>.env</code> que no se suba al repositorio), un volumen para la base de datos, y solo se publica el puerto de la API.
+Al terminar, levántalo y enséñame la salida de <code>docker compose ps</code> y la respuesta de la página de inicio.»</p></blockquote>
+<p>El pedido bueno tiene cuatro partes: <strong>contexto</strong>, <strong>objetivo</strong>, <strong>condiciones</strong> y <strong>cómo se comprueba</strong>.</p>
+<div class="orden"><button type="button" data-copiar="Lee este proyecto y dime, sin cambiar nada todavía, qué haría falta para levantarlo con docker compose: qué servicios, qué imágenes con su versión, qué puertos, qué datos necesitan volumen y qué secretos hay. Espera mi visto bueno antes de escribir archivos.">Copiar un pedido para empezar</button></div>
+
+<h2>Qué órdenes aprobar</h2>
+<p>El agente pide permiso antes de ejecutar. No todas las órdenes pesan igual:</p>
+<div class="tabla"><table>
+<tr><th>Tipo</th><th>Ejemplos</th><th>Qué hacer</th></tr>
+<tr><td><strong>Solo miran</strong></td><td><code>docker ps</code>, <code>docker logs</code>, <code>docker images</code>, <code>docker compose ps</code></td><td>Se aprueban sin problema</td></tr>
+<tr><td><strong>Crean</strong></td><td><code>docker build</code>, <code>docker run</code>, <code>docker compose up -d</code></td><td>Leer puertos, volúmenes y variables antes de aprobar</td></tr>
+<tr><td><strong>Borran</strong></td><td><code>docker rm -f</code>, <code>docker compose down -v</code>, <code>docker volume rm</code>, <code>docker system prune</code></td><td>Parar y preguntar: ¿qué datos se pierden?</td></tr>
+<tr><td><strong>Abren la caja</strong></td><td><code>--privileged</code>, <code>-v /var/run/docker.sock:…</code>, <code>-v /:/host</code>, <code>--network host</code></td><td>No aprobar sin entender por qué hacen falta</td></tr>
+<tr><td><strong>Salen de tu equipo</strong></td><td><code>docker push</code>, <code>docker login</code>, despliegues</td><td>Solo si tú lo pediste</td></tr>
+</table></div>
+
+<div class="pregunta" data-correcta="Pregunto qué volúmenes borra y qué hay dentro" data-opciones="La apruebo: es una orden normal de compose|Pregunto qué volúmenes borra y qué hay dentro|La apruebo si es viernes"
+  data-bien="Correcto. down -v borra los volúmenes del proyecto. Si ahí está la base de datos, se pierde."
+  data-mal="No. Recuerda el Tema 2: la opción -v de down borra los datos.">
+<p><strong>Comprueba que lo entendiste:</strong> el agente quiere ejecutar <code>docker compose down -v</code> «para empezar limpio». ¿Qué haces?</p></div>
+
+<h2>Qué revisar en lo que escribe</h2>
+<p>Un agente escribe un Dockerfile que funciona casi siempre. Que sea <strong>correcto</strong> es otra cosa. Lista corta:</p>
+<ul>
+<li><strong>Versión fija.</strong> <code>FROM php:8.3-apache</code>, no <code>FROM php:latest</code>. Con <code>latest</code>, mañana puede construir otra cosa.</li>
+<li><strong>Orden de los pasos.</strong> Primero las dependencias, después el código. Si no, cada cambio reinstala todo.</li>
+<li><strong>Ningún secreto.</strong> Ni en el Dockerfile, ni en <code>compose.yaml</code>, ni copiado con <code>COPY .env</code>. Debe existir un <code>.dockerignore</code>.</li>
+<li><strong>Datos en volúmenes.</strong> Toda base de datos y toda carpeta de archivos subidos.</li>
+<li><strong>Puertos justos.</strong> Se publica el de la aplicación. El de la base de datos, no.</li>
+<li><strong>Sin ser administrador.</strong> Una línea <code>USER</code> para que el programa no corra como root.</li>
+<li><strong>Lo entiendes.</strong> Si hay una línea que no sabes explicar, pregúntale. Es gratis.</li>
+</ul>
+
+<h2>Pedir evidencia</h2>
+<p>El error más caro con un agente es creerle. No miente a propósito: a veces <strong>da por hecho lo que no comprobó</strong>.</p>
+<ul>
+<li>«Funciona» se demuestra con la salida de <code>docker compose ps</code> y con la respuesta real del servicio.</li>
+<li>«Los datos se conservan» se demuestra apagando, encendiendo y volviendo a mirar.</li>
+<li>«No hay secretos en la imagen» se demuestra con <code>docker history</code> o buscando dentro de la imagen.</li>
+</ul>
+
+<h2>Las reglas, por escrito</h2>
+<p>Claude Code lee un archivo llamado <code>CLAUDE.md</code> en la carpeta del proyecto. Lo que escribas ahí vale para todas las sesiones:</p>
+<pre><code># Reglas de Docker de este proyecto
+- Se levanta con `docker compose up -d`. No uses `docker run` sueltos.
+- Versión fija en cada imagen. Nunca `latest`.
+- Ninguna contraseña en archivos que se suben. Van en `.env` (está en .gitignore).
+- No ejecutes `down -v`, `volume rm` ni `prune` sin preguntarme.
+- Después de cada cambio: levanta, muestra `docker compose ps` y prueba la página de inicio.</code></pre>
+
+<h2>El agente dentro de una caja</h2>
+<p>Hasta aquí el agente usa Docker. También se puede hacer al revés: <strong>meter al agente dentro de una caja</strong>, para que trabaje solo
+sin pedir permiso en cada paso y sin poder tocar el resto de tu equipo.</p>
+<ul>
+<li><strong>La idea:</strong> el agente solo ve la carpeta del proyecto. No ve tu carpeta personal, ni tus claves, ni el Docker de tu equipo.</li>
+<li><strong>Docker Sandboxes</strong> es la herramienta de Docker para esto: arranca el agente en una máquina virtual pequeña con tu proyecto dentro.</li>
+<li><strong>Contenedor de desarrollo:</strong> Claude Code publica una configuración de referencia para trabajar dentro de un contenedor.</li>
+<li><strong>Un contenedor aísla solo lo que no le das.</strong> Si le montas tu carpeta personal o el socket de Docker, la caja ya no protege.</li>
+</ul>
+<p class="nota">Estas herramientas cambian rápido: las órdenes exactas están en la documentación enlazada en <a href="#recursos">Recursos</a>.
+Aquí importa la idea, que no cambia.</p>
+
+<h2>Herramientas para el agente, en contenedores</h2>
+<p>Un agente gana capacidades con <strong>servidores MCP</strong>: programas pequeños que le dan herramientas, como consultar una base de datos o un servicio.
+Docker tiene un catálogo de servidores MCP empaquetados como imágenes. La ventaja es la misma de siempre:
+la herramienta corre aislada y no se instala nada en tu equipo. Y la misma precaución: revisar qué se le da a cada una.</p>
+
+<h2>Qué sigue</h2>
+<p>En la <a href="#practica3">Práctica 3</a> revisas seis propuestas de un agente y encuentras el problema de cada una.
+Después, el <a href="#ejercicios">ejercicio 4</a> es hacerlo de verdad con un proyecto.</p>

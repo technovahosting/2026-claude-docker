@@ -1,0 +1,19 @@
+# Dos servicios: la página (web) y donde se guarda el contador (redis).
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8000"        # fuera:dentro
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    # Guarda cada cambio en disco, dentro de /data.
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - datos:/data        # /data vive en un volumen: sobrevive al contenedor
+    # Sin "ports": solo la página necesita llegar a Redis, y lo hace por la red interna.
+
+volumes:
+  datos:

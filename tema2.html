@@ -1,0 +1,64 @@
+<h1>Tema 2 · Construir y conectar</h1>
+<p class="nota">¿No distingues todavía imagen de contenedor? Vuelve al <a href="#tema1">Tema 1 · Desde cero</a>.</p>
+<p>Hasta ahora usaste imágenes hechas por otros. Un contenedor recién arrancado está <strong>aislado</strong>: nadie entra desde fuera y,
+si lo borras, pierde lo que guardó. Este tema son las cuatro piezas que faltan para un sistema real:</p>
+<ul>
+<li>el <strong>Dockerfile</strong>, para hacer tu propia imagen;</li>
+<li>los <strong>puertos</strong>, para entrar desde fuera;</li>
+<li>los <strong>volúmenes</strong>, para que los datos sobrevivan;</li>
+<li><strong>Compose</strong>, para levantar varios contenedores con una sola orden.</li>
+</ul>
+
+<h2>1. Tu propia imagen: el Dockerfile</h2>
+<p>Un <strong>Dockerfile</strong> es un archivo de texto con la receta de una imagen. Cada línea es un paso:</p>
+<div class="tabla"><table>
+<tr><th>Línea</th><th>Qué significa</th></tr>
+<tr><td><code>FROM python:3.13-slim</code></td><td>Parte de una imagen que ya trae Python. Nunca se empieza de cero</td></tr>
+<tr><td><code>WORKDIR /app</code></td><td>Trabaja dentro de la carpeta /app de la imagen</td></tr>
+<tr><td><code>COPY requirements.txt .</code></td><td>Copia ese archivo de tu carpeta a la imagen</td></tr>
+<tr><td><code>RUN pip install -r requirements.txt</code></td><td>Ejecuta una orden <strong>al construir</strong>: instala las bibliotecas</td></tr>
+<tr><td><code>COPY . .</code></td><td>Copia el resto de tu programa</td></tr>
+<tr><td><code>EXPOSE 8000</code></td><td>Anota en qué puerto escucha el programa. Es solo una nota: no abre nada</td></tr>
+<tr><td><code>CMD ["python", "app.py"]</code></td><td>La orden que se ejecuta <strong>al arrancar</strong> el contenedor</td></tr>
+</table></div>
+<p>La receta se cocina con <code>docker build -t NOMBRE:VERSIÓN .</code> — el punto final significa «con los archivos de esta carpeta».</p>
+<p><img src="graficos/02-dockerfile-a-contenedor.svg" alt="Del Dockerfile a la imagen con build, y de la imagen al contenedor con run"></p>
+<div class="lab" id="t2a"></div>
+
+<div class="pregunta" data-correcta="RUN se ejecuta al construir la imagen; CMD, cada vez que arranca un contenedor"
+  data-opciones="Son lo mismo|RUN se ejecuta al construir la imagen; CMD, cada vez que arranca un contenedor|CMD se ejecuta al construir; RUN, al arrancar"
+  data-bien="Correcto. Instalar va en RUN (una vez, queda guardado en la imagen). Poner en marcha el programa va en CMD."
+  data-mal="No. Mira la tabla: una se ejecuta al construir y la otra al arrancar.">
+<p><strong>Comprueba que lo entendiste:</strong> ¿qué diferencia hay entre <code>RUN</code> y <code>CMD</code>?</p></div>
+
+<h2>2. Puertos, variables y datos</h2>
+<p>Tres opciones de <code>docker run</code> que conectan el contenedor con el mundo. Las tres se escriben igual: <strong>primero lo de fuera, después lo de dentro</strong>.</p>
+<ul>
+<li><code>-p 8080:8000</code> — el puerto 8080 <strong>de tu equipo</strong> lleva al puerto 8000 <strong>del contenedor</strong>.</li>
+<li><code>-v datos:/var/lib/mysql</code> — el volumen <code>datos</code> (fuera) se ve dentro como la carpeta <code>/var/lib/mysql</code>.</li>
+<li><code>-e CLAVE=valor</code> — le pasa una variable de configuración al programa, por ejemplo una contraseña.</li>
+</ul>
+<p><img src="graficos/03-puertos-y-volumenes.svg" alt="El puerto del equipo lleva al puerto del contenedor; el volumen guarda los datos fuera"></p>
+<p>En el recorrido hay dos fallos <strong>a propósito</strong>. Son los dos más comunes de Docker, y los dos se resuelven leyendo.</p>
+<div class="lab" id="t2b"></div>
+<p><strong>Regla para diagnosticar:</strong> si un contenedor no está, mira <code>docker ps -a</code>. Si está apagado, mira <code>docker logs</code>.
+Con <code>-d</code> Docker no te avisa de que el programa falló: solo te da un identificador.</p>
+
+<h2>3. Varios contenedores: Compose</h2>
+<p>Un sistema real son varios contenedores: la aplicación, la base de datos, a veces más. Escribir cada <code>docker run</code> a mano es lento y se olvida.
+<strong>Compose</strong> guarda todo en un archivo, <code>compose.yaml</code>, y lo levanta con <code>docker compose up -d</code>.</p>
+<ul>
+<li>Cada <strong>servicio</strong> del archivo es un contenedor.</li>
+<li>Compose crea una red para ellos. Dentro de esa red se llaman <strong>por su nombre</strong>: la aplicación llega a la base de datos en <code>bd:3306</code>.</li>
+<li>El archivo se guarda con el código. Quien baja el proyecto lo levanta con una orden.</li>
+</ul>
+<div class="lab" id="t2c"></div>
+
+<div class="pregunta" data-correcta="Se conservan" data-opciones="Se pierden|Se conservan|Depende de la suerte"
+  data-bien="Correcto. down borra contenedores y red. El volumen solo se borra con down -v."
+  data-mal="No. Mira el simulador: después de docker compose down, docker volume ls sigue mostrando el volumen.">
+<p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker compose down</code> (sin más opciones). ¿Qué pasa con los datos de la base?</p></div>
+
+<h2>Qué sigue</h2>
+<p>Pasa a la <a href="#practica2">Práctica 2</a>: ocho retos, el último sin panel de ayuda.
+Al resolverlos se abre el <a href="#tema3">Tema 3 · Docker con un agente</a>.</p>

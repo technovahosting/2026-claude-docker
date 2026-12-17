@@ -1,0 +1,4 @@
+# solo para regenerar la pagina:
+markdown
+# solo para grabar la narracion (generar_audio.py):
+edge-tts

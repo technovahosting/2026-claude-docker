@@ -1,0 +1,8 @@
+# Este Dockerfile lo "escribió un agente" con prisa. Funciona, pero tiene cinco problemas.
+# Encuéntralos antes de mirar la solución al final de LEEME.md.
+FROM python:latest
+COPY . .
+ENV CLAVE=admin123
+RUN pip install flask requests
+EXPOSE 8000
+CMD python notas.py
