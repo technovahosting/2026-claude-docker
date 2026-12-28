@@ -1,0 +1,54 @@
+<h1>Capítulo 6 · Trabajar con un agente</h1>
+<p class="cap-info">Capítulo 6 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre el capítulo 7.</p>
+<div class="cap-escuchar"></div>
+<p>Un <strong>agente de programación</strong> (aquí se usa Claude Code) es un programa de inteligencia artificial que no solo responde:
+<strong>lee tus archivos, escribe otros y ejecuta órdenes en la terminal</strong>. Con Docker eso cambia mucho el trabajo:
+el agente escribe el Dockerfile, construye, lee el error, corrige y vuelve a probar.</p>
+<p>Lo que no cambia: <strong>el responsable eres tú</strong>. El agente propone; tú decides qué se ejecuta y compruebas el resultado.
+Por eso hicieron falta los capítulos 1 a 5.</p>
+
+<h2>El ciclo de trabajo</h2>
+<p><img src="graficos/04-ciclo-con-agente.svg" alt="Pedir, leer el plan, aprobar órdenes, pedir evidencia y revisar los cambios"></p>
+<ul>
+<li><strong>1. Pedir</strong> con objetivo, límites y forma de comprobar.</li>
+<li><strong>2. Leer el plan</strong> antes de que toque nada.</li>
+<li><strong>3. Aprobar las órdenes</strong> una a una al principio. Leerlas todas.</li>
+<li><strong>4. Pedir evidencia</strong>: la salida real de las órdenes, no «ya funciona».</li>
+<li><strong>5. Revisar los cambios</strong> en los archivos antes de guardarlos en el repositorio.</li>
+</ul>
+
+<h2>El ciclo, con un ejemplo</h2>
+<p>Pides: «levanta este proyecto con Compose». El agente lee los archivos y responde con un plan: dos servicios, la aplicación y una base de datos,
+con un volumen para los datos. Lo lees y ves que quiere publicar también el puerto de la base de datos. Le dices que no hace falta.</p>
+<p>Después pide permiso para <code>docker compose up -d</code>. Lo apruebas, porque ya sabes qué va a crear.
+Dice que terminó. Le pides la salida de <code>docker compose ps</code> y la respuesta de la página.
+Por último, miras los archivos que escribió antes de guardarlos. Cinco pasos, y en ninguno firmaste a ciegas.</p>
+
+<h2>Cómo pedir</h2>
+<p>Un pedido corto obliga al agente a adivinar. Compara:</p>
+<blockquote><p><strong>Flojo:</strong> «Dockeriza este proyecto.»</p></blockquote>
+<blockquote><p><strong>Bueno:</strong> «Este proyecto es una API en PHP 8.3 con MySQL. Quiero levantarlo en local con <code>docker compose up -d</code>.
+Antes de escribir nada, lee el proyecto y dime tu plan. Condiciones: versión fija en cada imagen, ninguna contraseña dentro de los archivos
+(usa un <code>.env</code> que no se suba al repositorio), un volumen para la base de datos, y solo se publica el puerto de la API.
+Al terminar, levántalo y enséñame la salida de <code>docker compose ps</code> y la respuesta de la página de inicio.»</p></blockquote>
+<p>El pedido bueno tiene cuatro partes: <strong>contexto</strong>, <strong>objetivo</strong>, <strong>condiciones</strong> y <strong>cómo se comprueba</strong>.</p>
+<div class="orden"><button type="button" data-copiar="Lee este proyecto y dime, sin cambiar nada todavía, qué haría falta para levantarlo con docker compose: qué servicios, qué imágenes con su versión, qué puertos, qué datos necesitan volumen y qué secretos hay. Espera mi visto bueno antes de escribir archivos.">Copiar un pedido para empezar</button></div>
+
+<h2>Examen del capítulo 6</h2>
+<div class="examen" data-cap="cap6" data-sigue="cap7" data-titulo="Capítulo 7 · Qué aprobar y qué revisar">
+<div class="pregunta" data-repaso="Capítulo 6" data-correcta="Tú: el agente propone y tú decides"
+  data-opciones="El agente, porque escribió el código|Tú: el agente propone y tú decides|Nadie: es automático"
+  data-bien="Correcto. El agente lee, escribe y ejecuta, pero quien aprueba y comprueba el resultado eres tú."
+  data-mal="No. El agente propone; tú decides qué se ejecuta y compruebas el resultado. El responsable no cambia.">
+<p><strong>Pregunta 1:</strong> cuando un agente trabaja con Docker por ti, ¿quién es el responsable del resultado?</p></div>
+<div class="pregunta" data-repaso="El ciclo de trabajo" data-correcta="Leer su plan antes de que toque nada"
+  data-opciones="Aprobar todo para ir más rápido|Leer su plan antes de que toque nada|Guardar los cambios en el repositorio"
+  data-bien="Correcto. Después de pedir viene leer el plan. Así corriges el rumbo antes de que haya cambios."
+  data-mal="No. Mira el ciclo: primero pedir, después leer el plan, y solo entonces aprobar órdenes.">
+<p><strong>Pregunta 2:</strong> le pediste algo al agente. ¿Qué haces justo después, según el ciclo de trabajo?</p></div>
+<div class="pregunta" data-repaso="Cómo pedir" data-correcta="Contexto, objetivo, condiciones y cómo se comprueba"
+  data-opciones="Que sea lo más corto posible|Contexto, objetivo, condiciones y cómo se comprueba|Muchas palabras técnicas"
+  data-bien="Correcto. Con esas cuatro partes el agente no tiene que adivinar y tú sabes cómo verificar que terminó."
+  data-mal="No. Un pedido corto obliga al agente a adivinar. El pedido bueno tiene cuatro partes: contexto, objetivo, condiciones y cómo se comprueba.">
+<p><strong>Pregunta 3:</strong> ¿qué tiene un buen pedido al agente?</p></div>
+</div>

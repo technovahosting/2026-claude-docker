@@ -357,7 +357,7 @@
       return fin({ error: "Usage:  docker " + sub + " create|ls|rm", explica: "De docker " + sub + ", el simulador entiende create NOMBRE, ls y rm NOMBRE." });
     }
     if (sub === "compose") return fin(ordenCompose(e, args));
-    if (sub === "system" || sub === "prune") return fin({ error: "(el simulador no ejecuta docker system prune)", explica: "docker system prune borra de golpe todo lo que no esté en uso. Con -a y --volumes borra también imágenes y datos. Es una orden para pensarla dos veces: se ve en el Tema 3." });
+    if (sub === "system" || sub === "prune") return fin({ error: "(el simulador no ejecuta docker system prune)", explica: "docker system prune borra de golpe todo lo que no esté en uso. Con -a y --volumes borra también imágenes y datos. Es una orden para pensarla dos veces: se ve en el capítulo 7." });
     return fin({ error: "docker: unknown command: docker " + sub + "\n\nRun 'docker --help' for more information", explica: "El simulador no conoce esa orden. Escribe help para ver las que entiende." });
   }
 
@@ -529,19 +529,22 @@
     raiz.guia = { correr, detener, pasos, aplicar, reiniciar };
   }
 
-  // Preguntas de predicción.
+  // Preguntas de predicción y de los exámenes de cada capítulo. Avisa con el evento "respuesta"
+  // (lo escucha capitulos.js para aprobar el examen y ofrecer el repaso).
   document.querySelectorAll(".pregunta").forEach(caja => {
     const fila = crear("div", "lab-botones"), resp = crear("p", "resp");
     resp.setAttribute("aria-live", "polite");
     caja.dataset.opciones.split("|").forEach(op => boton(fila, op, "", ev => {
       [...fila.children].forEach(b => b.classList.toggle("elegido", b === ev.currentTarget));
-      resp.textContent = op === caja.dataset.correcta ? caja.dataset.bien : caja.dataset.mal;
+      const bien = op === caja.dataset.correcta;
+      resp.textContent = bien ? caja.dataset.bien : caja.dataset.mal;
       if (window.narrador) window.narrador.decir(resp.textContent);
+      caja.dispatchEvent(new CustomEvent("respuesta", { bubbles: true, detail: { bien } }));
     }));
     caja.append(fila, resp);
   });
 
-  // ------------------------------ Terminales de los temas ------------------------------
+  // ------------------------------ Terminales de los capítulos ------------------------------
   const DOCKERFILE = "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]";
   const COMPOSE = "services:\n  web:\n    build: .\n    ports:\n      - \"8080:8000\"\n    depends_on:\n      - bd\n  bd:\n    image: mysql:8.4\n    environment:\n      MYSQL_ROOT_PASSWORD: ${CLAVE_BD}\n    volumes:\n      - datos:/var/lib/mysql\nvolumes:\n  datos:";
   const CARPETA = { "app.py": "(el programa: un servidor web pequeño en el puerto 8000)", "requirements.txt": "flask==3.1.0", Dockerfile: DOCKERFILE };

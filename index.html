@@ -236,11 +236,16 @@ textarea { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
   </div>
   <div class="enlaces">
   <a href="#inicio">Inicio</a>
-  <a href="#tema1">Tema 1 · Desde cero</a>
+  <a href="#cap1">Cap. 1 · Qué es Docker</a>
+  <a href="#cap2">Cap. 2 · El ciclo de vida</a>
   <a href="#practica1">Práctica 1 · Contenedores</a>
-  <a href="#tema2">Tema 2 · Construir y conectar</a>
+  <a href="#cap3">Cap. 3 · Tu propia imagen</a>
+  <a href="#cap4">Cap. 4 · Puertos y datos</a>
+  <a href="#cap5">Cap. 5 · Compose</a>
   <a href="#practica2">Práctica 2 · Construir</a>
-  <a href="#tema3">Tema 3 · Con un agente</a>
+  <a href="#cap6">Cap. 6 · Con un agente</a>
+  <a href="#cap7">Cap. 7 · Aprobar y revisar</a>
+  <a href="#cap8">Cap. 8 · Evidencia y cajas</a>
   <a href="#practica3">Práctica 3 · Revisa al agente</a>
   <a href="#diagnostico">Por qué se atasca</a>
   <a href="#ruta">Ruta y carga horaria</a>
@@ -252,166 +257,7 @@ textarea { width: 100%; font: inherit; padding: 12px; border-radius: 10px;
   <div class="barra">Avance: <span id="avance">0 de 6 semanas</span><div><i id="barra"></i></div></div>
 </nav>
 <main>
-<section id="inicio">
-<h1>Aprender Docker con un agente</h1>
-<p>Un curso de 6 semanas en español para aprender <strong>Docker desde cero</strong> y, después, a usarlo con un
-<strong>agente de programación</strong> (Claude Code) sin perder el control de lo que hace.
-La idea: <strong>primero las órdenes a mano, después dirigir al agente</strong>.</p>
-<p><strong>Versión web, más cómoda de leer:</strong> <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-docker/">https://technovahosting.github.io/2026-claude-docker/</a></p>
-<p><strong>Tema 1 · Desde cero</strong> (imagen, contenedor y su ciclo de vida, en una terminal simulada): <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-docker/#tema1">https://technovahosting.github.io/2026-claude-docker/#tema1</a></p>
-<p>No hace falta instalar nada para empezar: los temas traen una <strong>terminal simulada</strong> que responde como Docker
-y funciona también en el celular.</p>
-<p><img alt="Las seis semanas de la ruta" src="graficos/05-ruta.svg" /></p>
-<h2>Carga horaria</h2>
-<p><strong>24 horas en total:</strong> 6 semanas, 4 horas por semana, en sesiones de 40 minutos.</p>
-<div class="tabla"><table>
-<thead>
-<tr>
-<th>Semana</th>
-<th>Tema</th>
-<th>Horas</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Imágenes y contenedores</td>
-<td>4 h</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Tu propia imagen (Dockerfile)</td>
-<td>4 h</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Puertos, datos y Compose</td>
-<td>4 h</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Trabajar con el agente</td>
-<td>4 h</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Un sistema tuyo en contenedores</td>
-<td>4 h</td>
-</tr>
-<tr>
-<td>6</td>
-<td>El agente en una caja y repaso</td>
-<td>4 h</td>
-</tr>
-</tbody>
-</table></div>
-<p>Cuatro de cada cinco horas son de práctica. Con prisa, lo mínimo útil son las semanas 1 a 4 (<strong>16 horas</strong>).
-El detalle, con el reparto entre leer y practicar, está en <a href="#ruta">02-ruta-6-semanas.md</a>.</p>
-<h2>Empieza aquí (20 minutos)</h2>
-<ol>
-<li>Abre el <a href="#tema1">Tema 1</a> y pulsa <strong>▶ Narración guiada</strong>: una voz lee la página y ejecuta las órdenes sola.</li>
-<li>Repite tú las mismas órdenes en la terminal simulada.</li>
-<li>Haz los dos primeros retos de la <a href="#practica1">Práctica 1</a>.</li>
-</ol>
-<h2>Contenido</h2>
-<div class="tabla"><table>
-<thead>
-<tr>
-<th>Archivo</th>
-<th>Para qué</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#tema1">tema1.html</a></td>
-<td>Tema 1: imagen, contenedor y las ocho órdenes básicas</td>
-</tr>
-<tr>
-<td><a href="#practica1">practica1.html</a></td>
-<td>Práctica 1: seis retos. Al resolverlos se abre el Tema 2</td>
-</tr>
-<tr>
-<td><a href="#tema2">tema2.html</a></td>
-<td>Tema 2: Dockerfile, puertos, volúmenes y Compose</td>
-</tr>
-<tr>
-<td><a href="#practica2">practica2.html</a></td>
-<td>Práctica 2: ocho retos, el último sin ayuda. Abre el Tema 3</td>
-</tr>
-<tr>
-<td><a href="#tema3">tema3.html</a></td>
-<td>Tema 3: pedir, aprobar, pedir evidencia y revisar lo que hace un agente</td>
-</tr>
-<tr>
-<td><a href="#practica3">practica3.html</a></td>
-<td>Práctica 3: seis propuestas de un agente con un problema dentro</td>
-</tr>
-<tr>
-<td><a href="#diagnostico">01-por-que-te-atascas.md</a></td>
-<td>Por qué casi todos se atascan con Docker, y qué hacen distinto los que avanzan</td>
-</tr>
-<tr>
-<td><a href="#ruta">02-ruta-6-semanas.md</a></td>
-<td>El plan semana a semana y la carga horaria</td>
-</tr>
-<tr>
-<td><a href="#recursos">03-recursos.md</a></td>
-<td>Documentación y cursos, en el orden en que conviene usarlos</td>
-</tr>
-<tr>
-<td><a href="#chuleta">04-chuleta.md</a></td>
-<td>Todo lo que hay que saber de memoria, en una página</td>
-</tr>
-<tr>
-<td><a href="#progreso">progreso.md</a></td>
-<td>Lista para ir marcando y diario de dudas</td>
-</tr>
-<tr>
-<td><a href="#ejercicios">ejercicios/</a></td>
-<td>Cuatro ejercicios con Docker de verdad, que se corrigen solos</td>
-</tr>
-</tbody>
-</table></div>
-<h2>Las cuatro ideas, en gráficos</h2>
-<p><strong>1. Una imagen es la plantilla. Un contenedor es la plantilla en marcha.</strong></p>
-<p><img alt="Una imagen es la plantilla; de ella salen varios contenedores" src="graficos/01-imagen-y-contenedor.svg" /></p>
-<p><strong>2. Construir no arranca nada: son dos pasos.</strong></p>
-<p><img alt="Del Dockerfile a la imagen, y de la imagen al contenedor" src="graficos/02-dockerfile-a-contenedor.svg" /></p>
-<p><strong>3. Puertos para entrar, volúmenes para no perder datos.</strong></p>
-<p><img alt="El puerto del equipo lleva al del contenedor; el volumen guarda los datos fuera" src="graficos/03-puertos-y-volumenes.svg" /></p>
-<p><strong>4. El agente propone y ejecuta. Tú decides y compruebas.</strong></p>
-<p><img alt="Pedir, leer el plan, aprobar, pedir evidencia y revisar" src="graficos/04-ciclo-con-agente.svg" /></p>
-<h2>Las tres reglas del curso</h2>
-<ol>
-<li><strong>Primero a mano, después con el agente.</strong> Nadie dirige bien lo que no sabe leer.</li>
-<li><strong>Predecir antes de ejecutar.</strong> También cuando la orden la propone el agente.</li>
-<li><strong>Poco y diario.</strong> 40 minutos seis días valen más que cuatro horas el domingo.</li>
-</ol>
-<h2>Qué es de verdad y qué es simulado</h2>
-<ul>
-<li>La terminal de los temas y de las prácticas es un <strong>simulador</strong>: imita las respuestas de Docker para las órdenes
-  básicas. No ejecuta nada en tu equipo.</li>
-<li>Los <a href="#ejercicios">ejercicios</a> usan <strong>Docker de verdad</strong>. Necesitas instalarlo (el ejercicio 1 dice cómo).</li>
-</ul>
-<h2>Regenerar la página</h2>
-<pre><code>pip install -r requirements.txt
-python generar_graficos.py
-python generar_html.py
-node probar.js
-</code></pre>
-<p><code>node probar.js</code> comprueba que cada reto de las prácticas tiene solución dentro del máximo de órdenes.</p>
-<p>La narración guiada usa la voz del navegador. Para que siga sonando con el celular bloqueado se puede grabar
-(envía el texto de las páginas, que es público, a un servicio de voz):</p>
-<pre><code>pip install edge-tts
-python generar_audio.py
-</code></pre>
-<h2>Otros cursos de la serie</h2>
-<ul>
-<li><a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-computacioncuantica/">Computación cuántica desde cero</a></li>
-<li><a target="_blank" rel="noopener" href="https://github.com/technovahosting/2026-claude-agentes">Agentes para desarrollar software, con control</a></li>
-</ul>
-</section>
-<section id="tema1">
+<!-- Estilos de las terminales, los retos y las preguntas (comunes a capítulos y prácticas). -->
 <style>
 .lab { --pos: #257de0; --bien: #1f8a4c; --malo: #c0392b; background: var(--papel); border: 1px solid var(--borde);
   border-radius: 14px; padding: 20px 22px; margin: 18px 0 10px; }
@@ -479,10 +325,173 @@ python generar_audio.py
 }
 </style>
 
-<h1>Tema 1 · Desde cero</h1>
+<section id="inicio">
+<h1>Aprender Docker con un agente</h1>
+<p>Un curso de 6 semanas en español para aprender <strong>Docker desde cero</strong> y, después, a usarlo con un
+<strong>agente de programación</strong> (Claude Code) sin perder el control de lo que hace.
+La idea: <strong>primero las órdenes a mano, después dirigir al agente</strong>.</p>
+<p><strong>Versión web, más cómoda de leer:</strong> <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-docker/">https://technovahosting.github.io/2026-claude-docker/</a></p>
+<p><strong>Capítulo 1 · Qué es Docker</strong> (imagen y contenedor, en una terminal simulada): <a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-docker/#cap1">https://technovahosting.github.io/2026-claude-docker/#cap1</a></p>
+<p>El curso va en <strong>8 capítulos de unos 4 minutos</strong>, cada uno con narración grabada y botón de música de fondo. Cada capítulo termina con un <strong>examen de tres preguntas</strong>: el siguiente no se abre hasta acertarlas todas, y si fallas una, un botón te lleva a repasar la parte que lo explica. Entre bloques de capítulos hay una práctica con retos.</p>
+<p>No hace falta instalar nada para empezar: los capítulos traen una <strong>terminal simulada</strong> que responde como Docker
+y funciona también en el celular.</p>
+<p><img alt="Las seis semanas de la ruta" src="graficos/05-ruta.svg" /></p>
+<h2>Carga horaria</h2>
+<p><strong>24 horas en total:</strong> 6 semanas, 4 horas por semana, en sesiones de 40 minutos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Tema</th>
+<th>Horas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Imágenes y contenedores</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tu propia imagen (Dockerfile)</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Puertos, datos y Compose</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Trabajar con el agente</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Un sistema tuyo en contenedores</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>6</td>
+<td>El agente en una caja y repaso</td>
+<td>4 h</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuatro de cada cinco horas son de práctica. Con prisa, lo mínimo útil son las semanas 1 a 4 (<strong>16 horas</strong>).
+El detalle, con el reparto entre leer y practicar, está en <a href="#ruta">02-ruta-6-semanas.md</a>.</p>
+<h2>Empieza aquí (20 minutos)</h2>
+<ol>
+<li>Abre el <a href="#cap1">capítulo 1</a> y pulsa <strong>▶ Escuchar el capítulo</strong>: una voz lee la página y ejecuta las órdenes sola.</li>
+<li>Repite tú las mismas órdenes en la terminal simulada y aprueba el examen del final.</li>
+<li>Sigue con el <a href="#cap2">capítulo 2</a> y los primeros retos de la <a href="#practica1">Práctica 1</a>.</li>
+</ol>
+<h2>Contenido</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Archivo</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#cap1">capitulos/cap1.html</a> y <a href="#cap2">cap2</a></td>
+<td>Capítulos 1 y 2: imagen, contenedor y las ocho órdenes básicas</td>
+</tr>
+<tr>
+<td><a href="#practica1">practica1.html</a></td>
+<td>Práctica 1: seis retos. Al resolverlos se abre el capítulo 3</td>
+</tr>
+<tr>
+<td><a href="#cap3">cap3</a>, <a href="#cap4">cap4</a> y <a href="#cap5">cap5</a></td>
+<td>Capítulos 3 a 5: Dockerfile, puertos, volúmenes y Compose</td>
+</tr>
+<tr>
+<td><a href="#practica2">practica2.html</a></td>
+<td>Práctica 2: ocho retos, el último sin ayuda. Abre el capítulo 6</td>
+</tr>
+<tr>
+<td><a href="#cap6">cap6</a>, <a href="#cap7">cap7</a> y <a href="#cap8">cap8</a></td>
+<td>Capítulos 6 a 8: pedir, aprobar, pedir evidencia y revisar lo que hace un agente</td>
+</tr>
+<tr>
+<td><a href="#practica3">practica3.html</a></td>
+<td>Práctica 3: seis propuestas de un agente con un problema dentro</td>
+</tr>
+<tr>
+<td><a href="#diagnostico">01-por-que-te-atascas.md</a></td>
+<td>Por qué casi todos se atascan con Docker, y qué hacen distinto los que avanzan</td>
+</tr>
+<tr>
+<td><a href="#ruta">02-ruta-6-semanas.md</a></td>
+<td>El plan semana a semana y la carga horaria</td>
+</tr>
+<tr>
+<td><a href="#recursos">03-recursos.md</a></td>
+<td>Documentación y cursos, en el orden en que conviene usarlos</td>
+</tr>
+<tr>
+<td><a href="#chuleta">04-chuleta.md</a></td>
+<td>Todo lo que hay que saber de memoria, en una página</td>
+</tr>
+<tr>
+<td><a href="#progreso">progreso.md</a></td>
+<td>Lista para ir marcando y diario de dudas</td>
+</tr>
+<tr>
+<td><a href="#ejercicios">ejercicios/</a></td>
+<td>Cuatro ejercicios con Docker de verdad, que se corrigen solos</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Las cuatro ideas, en gráficos</h2>
+<p><strong>1. Una imagen es la plantilla. Un contenedor es la plantilla en marcha.</strong></p>
+<p><img alt="Una imagen es la plantilla; de ella salen varios contenedores" src="graficos/01-imagen-y-contenedor.svg" /></p>
+<p><strong>2. Construir no arranca nada: son dos pasos.</strong></p>
+<p><img alt="Del Dockerfile a la imagen, y de la imagen al contenedor" src="graficos/02-dockerfile-a-contenedor.svg" /></p>
+<p><strong>3. Puertos para entrar, volúmenes para no perder datos.</strong></p>
+<p><img alt="El puerto del equipo lleva al del contenedor; el volumen guarda los datos fuera" src="graficos/03-puertos-y-volumenes.svg" /></p>
+<p><strong>4. El agente propone y ejecuta. Tú decides y compruebas.</strong></p>
+<p><img alt="Pedir, leer el plan, aprobar, pedir evidencia y revisar" src="graficos/04-ciclo-con-agente.svg" /></p>
+<h2>Las tres reglas del curso</h2>
+<ol>
+<li><strong>Primero a mano, después con el agente.</strong> Nadie dirige bien lo que no sabe leer.</li>
+<li><strong>Predecir antes de ejecutar.</strong> También cuando la orden la propone el agente.</li>
+<li><strong>Poco y diario.</strong> 40 minutos seis días valen más que cuatro horas el domingo.</li>
+</ol>
+<h2>Qué es de verdad y qué es simulado</h2>
+<ul>
+<li>La terminal de los capítulos y de las prácticas es un <strong>simulador</strong>: imita las respuestas de Docker para las órdenes
+  básicas. No ejecuta nada en tu equipo.</li>
+<li>Los <a href="#ejercicios">ejercicios</a> usan <strong>Docker de verdad</strong>. Necesitas instalarlo (el ejercicio 1 dice cómo).</li>
+</ul>
+<h2>Regenerar la página</h2>
+<pre><code>pip install -r requirements.txt
+python generar_graficos.py
+python generar_html.py
+node probar.js
+</code></pre>
+<p><code>node probar.js</code> comprueba que cada reto de las prácticas tiene solución dentro del máximo de órdenes.</p>
+<p>La narración guiada usa la voz del navegador. Para que siga sonando con el celular bloqueado se puede grabar
+(envía el texto de las páginas, que es público, a un servicio de voz):</p>
+<pre><code>pip install edge-tts
+python generar_audio.py
+</code></pre>
+<h2>Otros cursos de la serie</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://technovahosting.github.io/2026-claude-computacioncuantica/">Computación cuántica desde cero</a></li>
+<li><a target="_blank" rel="noopener" href="https://github.com/technovahosting/2026-claude-agentes">Agentes para desarrollar software, con control</a></li>
+</ul>
+</section>
+<section id="cap1">
+<h1>Capítulo 1 · Qué es Docker</h1>
+<p class="cap-info">Capítulo 1 de 8. Unos 4 minutos. Al final hay un examen de tres preguntas que abre el capítulo 2.</p>
+<div class="cap-escuchar"></div>
 <p>Para empezar <strong>no hace falta saber de servidores ni de Linux</strong>. Hace falta saber abrir una terminal y escribir una orden.
 Tampoco hace falta instalar nada todavía: en esta página hay una <strong>terminal simulada</strong>. Responde como Docker, pero no toca tu equipo.</p>
-<p class="nota">¿Primera vez? Pulsa <strong>▶ Narración guiada</strong> en el menú: una voz lee la página y, al llegar a cada terminal,
+<p class="nota">¿Primera vez? Pulsa <strong>▶ Escuchar el capítulo</strong>: una voz lee la página y, al llegar a cada terminal,
 escribe las órdenes sola y cuenta qué pasa.</p>
 
 <h2>Para qué sirve Docker</h2>
@@ -496,7 +505,7 @@ Ya no se instala el programa: se arranca la caja.</p>
 <li>Una <strong>imagen</strong> es la caja cerrada y guardada: una plantilla. No hace nada. Solo ocupa disco.</li>
 <li>Un <strong>contenedor</strong> es una imagen puesta en marcha: un programa ejecutándose, aislado del resto.</li>
 <li>De una misma imagen puedes arrancar muchos contenedores, como de un mismo molde salen muchas piezas.</li>
-<li>Las imágenes se descargan de un almacén público llamado <strong>Docker Hub</strong>, o las construyes tú (Tema 2).</li>
+<li>Las imágenes se descargan de un almacén público llamado <strong>Docker Hub</strong>, o las construyes tú (capítulo 3).</li>
 </ul>
 <p><img src="graficos/01-imagen-y-contenedor.svg" alt="Una imagen es la plantilla; de ella salen varios contenedores"></p>
 
@@ -512,6 +521,33 @@ No se borra: queda apagado. Por eso <code>docker ps</code> no lo muestra y <code
   data-bien="Correcto. Cada docker run crea un contenedor nuevo. La imagen, en cambio, sigue siendo una sola."
   data-mal="No. Pruébalo arriba: pulsa dos veces docker run hello-world y después docker ps -a.">
 <p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker run hello-world</code> dos veces. ¿Cuántos contenedores hay después?</p></div>
+
+<h2>Examen del capítulo 1</h2>
+<div class="examen" data-cap="cap1" data-sigue="cap2" data-titulo="Capítulo 2 · El ciclo de vida">
+<div class="pregunta" data-repaso="Para qué sirve Docker" data-correcta="Que el programa arranque igual en cualquier equipo"
+  data-opciones="Que el programa vaya más rápido|Que el programa arranque igual en cualquier equipo|Que no haga falta una terminal"
+  data-bien="Correcto. La caja lleva el programa y todo lo que necesita, así que arranca igual en cualquier equipo con Docker."
+  data-mal="No. Docker no acelera el programa ni quita la terminal: mete el programa con todo lo que necesita en una caja que funciona igual en todas partes.">
+<p><strong>Pregunta 1:</strong> ¿qué problema resuelve Docker?</p></div>
+<div class="pregunta" data-repaso="Las dos palabras" data-correcta="La imagen es la plantilla; el contenedor, la imagen en marcha"
+  data-opciones="Son dos nombres de lo mismo|La imagen es la plantilla; el contenedor, la imagen en marcha|El contenedor es la plantilla; la imagen, el programa en marcha"
+  data-bien="Correcto. La imagen es el molde guardado; cada contenedor es una pieza sacada de ese molde y puesta en marcha."
+  data-mal="No. La imagen no hace nada: solo está guardada. El contenedor es esa imagen ejecutándose.">
+<p><strong>Pregunta 2:</strong> ¿qué diferencia hay entre una imagen y un contenedor?</p></div>
+<div class="pregunta" data-repaso="Tu primer contenedor" data-correcta="Usar docker ps -a: está detenido, no borrado"
+  data-opciones="Nada: el contenedor se borró solo|Usar docker ps -a: está detenido, no borrado|Volver a instalar Docker"
+  data-bien="Correcto. Su programa terminó, así que el contenedor se apagó. docker ps solo muestra los que están en marcha; docker ps -a muestra todos."
+  data-mal="No. El contenedor sigue existiendo, apagado. docker ps solo lista los que están en marcha.">
+<p><strong>Pregunta 3:</strong> ejecutaste <code>docker run hello-world</code> y <code>docker ps</code> sale vacío. ¿Qué haces para ver el contenedor?</p></div>
+</div>
+
+</section>
+<section id="cap2">
+<h1>Capítulo 2 · El ciclo de vida</h1>
+<p class="cap-info">Capítulo 2 de 8. Unos 4 minutos y medio. Al final hay un examen de tres preguntas que abre la Práctica 1.</p>
+<div class="cap-escuchar"></div>
+<p>En el capítulo 1 viste un contenedor que saluda y se apaga. Aquí verás uno que se queda en marcha, y todo lo que se le puede hacer:
+mirarlo, leer lo que escribe, apagarlo, encenderlo y borrarlo.</p>
 
 <h2>Un programa que no termina</h2>
 <p>Un servidor web no saluda y se va: se queda esperando visitas. Para eso hay dos opciones nuevas, que van <strong>antes</strong> del nombre de la imagen:</p>
@@ -543,18 +579,37 @@ No se borra: queda apagado. Por eso <code>docker ps</code> no lo muestra y <code
 <h2>Dónde entra el agente</h2>
 <p>Un agente de programación, como Claude Code, puede escribir estas órdenes por ti. Pero tú eres quien aprueba cada una.
 <strong>Si no sabes leer lo que propone, no estás dirigiendo: estás firmando sin leer.</strong>
-Por eso los dos primeros temas son a mano, y el <a href="#tema3">Tema 3</a> enseña a trabajar con el agente.</p>
+Por eso los primeros capítulos son a mano, y desde el <a href="#cap6">capítulo 6</a> se trabaja con el agente.</p>
 
 <h2>Qué sigue</h2>
-<p>Comprueba que lo dominas en la <a href="#practica1">Práctica 1</a>: seis retos cortos en la misma terminal.
-Al resolverlos se abre el <a href="#tema2">Tema 2 · Construir y conectar</a>.
+<p>Aprueba el examen y comprueba que lo dominas en la <a href="#practica1">Práctica 1</a>: seis retos cortos en la misma terminal.
+Al resolverlos se abre el <a href="#cap3">capítulo 3 · Tu propia imagen</a>.
 Cuando quieras hacerlo de verdad, instala Docker con el primer <a href="#ejercicios">ejercicio</a>.</p>
+
+<h2>Examen del capítulo 2</h2>
+<div class="examen" data-cap="cap2" data-sigue="practica1" data-titulo="Práctica 1 · Contenedores">
+<div class="pregunta" data-repaso="Un programa que no termina" data-correcta="Deja el contenedor en segundo plano y la terminal libre"
+  data-opciones="Borra el contenedor al terminar|Deja el contenedor en segundo plano y la terminal libre|Le pone un nombre al contenedor"
+  data-bien="Correcto. Con -d el contenedor sigue en marcha por detrás y tú puedes seguir escribiendo órdenes. El nombre se pone con --name."
+  data-mal="No. -d significa segundo plano: el contenedor sigue en marcha y la terminal queda libre. El nombre se pone con --name.">
+<p><strong>Pregunta 1:</strong> en <code>docker run -d --name web nginx</code>, ¿qué hace <code>-d</code>?</p></div>
+<div class="pregunta" data-repaso="Las ocho órdenes" data-correcta="docker logs web"
+  data-opciones="docker ps web|docker logs web|docker images web"
+  data-bien="Correcto. logs muestra lo que escribió el programa de dentro del contenedor."
+  data-mal="No. docker ps lista contenedores y docker images lista imágenes. Lo que escribe el programa se ve con logs.">
+<p><strong>Pregunta 2:</strong> quieres leer lo que escribió el programa que corre dentro del contenedor <code>web</code>. ¿Qué orden usas?</p></div>
+<div class="pregunta" data-repaso="Un programa que no termina" data-correcta="Docker se niega porque está en marcha: hay que apagarlo o usar -f"
+  data-opciones="Lo borra sin preguntar|Docker se niega porque está en marcha: hay que apagarlo o usar -f|Borra también la imagen nginx"
+  data-bien="Correcto. Docker no borra un contenedor encendido y el mensaje de error lo dice. Se apaga con stop o se fuerza con rm -f."
+  data-mal="No. Mira el recorrido: Docker se negó y el error explicaba por qué. Primero se apaga, o se fuerza con -f. La imagen no se toca.">
+<p><strong>Pregunta 3:</strong> el contenedor <code>web</code> está en marcha y escribes <code>docker rm web</code>. ¿Qué pasa?</p></div>
+</div>
 
 </section>
 <section id="practica1">
 <h1>Práctica 1 · Contenedores</h1>
-<p>Aquí no hay nada nuevo que leer. Es un banco de pruebas para comprobar que el <a href="#tema1">Tema 1</a> quedó claro:
-seis retos cortos con la misma terminal. <strong>Al resolver los seis se abre el Tema 2.</strong></p>
+<p>Aquí no hay nada nuevo que leer. Es un banco de pruebas para comprobar que los <a href="#cap1">capítulos 1 y 2</a> quedaron claros:
+seis retos cortos con la misma terminal. <strong>Al resolver los seis se abre el capítulo 3.</strong></p>
 
 <h2>Cómo se juega</h2>
 <ul>
@@ -568,15 +623,17 @@ seis retos cortos con la misma terminal. <strong>Al resolver los seis se abre el
 <div class="lab reto" id="reto1"></div>
 
 <h2>Qué sigue</h2>
-<p>Con los seis retos resueltos ya puedes entrar al <a href="#tema2">Tema 2 · Construir y conectar</a>:
+<p>Con los seis retos resueltos ya puedes entrar al <a href="#cap3">capítulo 3 · Tu propia imagen</a>:
 tu propia imagen, puertos, datos y varios contenedores juntos.</p>
 
 </section>
-<section id="tema2">
-<h1>Tema 2 · Construir y conectar</h1>
-<p class="nota">¿No distingues todavía imagen de contenedor? Vuelve al <a href="#tema1">Tema 1 · Desde cero</a>.</p>
+<section id="cap3">
+<h1>Capítulo 3 · Tu propia imagen</h1>
+<p class="cap-info">Capítulo 3 de 8. Unos 4 minutos. Al final hay un examen de tres preguntas que abre el capítulo 4.</p>
+<div class="cap-escuchar"></div>
+<p class="nota">¿No distingues todavía imagen de contenedor? Vuelve al <a href="#cap1">capítulo 1 · Qué es Docker</a>.</p>
 <p>Hasta ahora usaste imágenes hechas por otros. Un contenedor recién arrancado está <strong>aislado</strong>: nadie entra desde fuera y,
-si lo borras, pierde lo que guardó. Este tema son las cuatro piezas que faltan para un sistema real:</p>
+si lo borras, pierde lo que guardó. Estos tres capítulos son las cuatro piezas que faltan para un sistema real:</p>
 <ul>
 <li>el <strong>Dockerfile</strong>, para hacer tu propia imagen;</li>
 <li>los <strong>puertos</strong>, para entrar desde fuera;</li>
@@ -584,7 +641,7 @@ si lo borras, pierde lo que guardó. Este tema son las cuatro piezas que faltan 
 <li><strong>Compose</strong>, para levantar varios contenedores con una sola orden.</li>
 </ul>
 
-<h2>1. Tu propia imagen: el Dockerfile</h2>
+<h2>La receta: el Dockerfile</h2>
 <p>Un <strong>Dockerfile</strong> es un archivo de texto con la receta de una imagen. Cada línea es un paso:</p>
 <div class="tabla"><table>
 <tr><th>Línea</th><th>Qué significa</th></tr>
@@ -596,6 +653,8 @@ si lo borras, pierde lo que guardó. Este tema son las cuatro piezas que faltan 
 <tr><td><code>EXPOSE 8000</code></td><td>Anota en qué puerto escucha el programa. Es solo una nota: no abre nada</td></tr>
 <tr><td><code>CMD ["python", "app.py"]</code></td><td>La orden que se ejecuta <strong>al arrancar</strong> el contenedor</td></tr>
 </table></div>
+
+<h2>Construir y arrancar</h2>
 <p>La receta se cocina con <code>docker build -t NOMBRE:VERSIÓN .</code> — el punto final significa «con los archivos de esta carpeta».</p>
 <p><img src="graficos/02-dockerfile-a-contenedor.svg" alt="Del Dockerfile a la imagen con build, y de la imagen al contenedor con run"></p>
 <div class="lab" id="t2a"></div>
@@ -606,7 +665,33 @@ si lo borras, pierde lo que guardó. Este tema son las cuatro piezas que faltan 
   data-mal="No. Mira la tabla: una se ejecuta al construir y la otra al arrancar.">
 <p><strong>Comprueba que lo entendiste:</strong> ¿qué diferencia hay entre <code>RUN</code> y <code>CMD</code>?</p></div>
 
-<h2>2. Puertos, variables y datos</h2>
+<h2>Examen del capítulo 3</h2>
+<div class="examen" data-cap="cap3" data-sigue="cap4" data-titulo="Capítulo 4 · Puertos, variables y datos">
+<div class="pregunta" data-repaso="La receta" data-correcta="Un archivo de texto con la receta para hacer una imagen"
+  data-opciones="Un contenedor ya en marcha|Un archivo de texto con la receta para hacer una imagen|Una lista de las imágenes de Docker Hub"
+  data-bien="Correcto. Cada línea del Dockerfile es un paso de la receta, y docker build la convierte en una imagen."
+  data-mal="No. El Dockerfile no se ejecuta solo ni es una lista: es la receta, línea por línea, de una imagen propia.">
+<p><strong>Pregunta 1:</strong> ¿qué es un Dockerfile?</p></div>
+<div class="pregunta" data-repaso="La receta" data-correcta="Solo anota el puerto: no abre nada"
+  data-opciones="Abre el puerto 8000 a todo el mundo|Solo anota el puerto: no abre nada|Instala el programa en el puerto 8000"
+  data-bien="Correcto. EXPOSE es una nota para quien lee el Dockerfile. Para entrar desde fuera hace falta otra cosa, que verás en el capítulo 4."
+  data-mal="No. Mira la tabla: EXPOSE es solo una nota. No abre ningún puerto.">
+<p><strong>Pregunta 2:</strong> ¿qué hace la línea <code>EXPOSE 8000</code>?</p></div>
+<div class="pregunta" data-repaso="Construir y arrancar" data-correcta="Solo crea la imagen: para arrancarla hace falta docker run"
+  data-opciones="Crea la imagen y la arranca|Solo crea la imagen: para arrancarla hace falta docker run|Borra la imagen anterior"
+  data-bien="Correcto. Construir no arranca nada. En el recorrido, la imagen miapp apareció con build y el contenedor solo con run."
+  data-mal="No. Mira el recorrido: después de build había una imagen, pero ningún contenedor hasta usar docker run.">
+<p><strong>Pregunta 3:</strong> ¿qué hace <code>docker build -t miapp:1.0 .</code>?</p></div>
+</div>
+
+</section>
+<section id="cap4">
+<h1>Capítulo 4 · Puertos, variables y datos</h1>
+<p class="cap-info">Capítulo 4 de 8. Unos 4 minutos y medio. Al final hay un examen de tres preguntas que abre el capítulo 5.</p>
+<div class="cap-escuchar"></div>
+<p>En el capítulo 3 tu programa quedó en marcha, pero encerrado: desde el navegador no se podía entrar. Aquí lo conectas con el mundo.</p>
+
+<h2>Primero lo de fuera, después lo de dentro</h2>
 <p>Tres opciones de <code>docker run</code> que conectan el contenedor con el mundo. Las tres se escriben igual: <strong>primero lo de fuera, después lo de dentro</strong>.</p>
 <ul>
 <li><code>-p 8080:8000</code> — el puerto 8080 <strong>de tu equipo</strong> lleva al puerto 8000 <strong>del contenedor</strong>.</li>
@@ -614,12 +699,42 @@ si lo borras, pierde lo que guardó. Este tema son las cuatro piezas que faltan 
 <li><code>-e CLAVE=valor</code> — le pasa una variable de configuración al programa, por ejemplo una contraseña.</li>
 </ul>
 <p><img src="graficos/03-puertos-y-volumenes.svg" alt="El puerto del equipo lleva al puerto del contenedor; el volumen guarda los datos fuera"></p>
+
+<h2>Dos fallos a propósito</h2>
 <p>En el recorrido hay dos fallos <strong>a propósito</strong>. Son los dos más comunes de Docker, y los dos se resuelven leyendo.</p>
 <div class="lab" id="t2b"></div>
-<p><strong>Regla para diagnosticar:</strong> si un contenedor no está, mira <code>docker ps -a</code>. Si está apagado, mira <code>docker logs</code>.
+
+<h2>Regla para diagnosticar</h2>
+<p>Si un contenedor no está, mira <code>docker ps -a</code>. Si está apagado, mira <code>docker logs</code>.
 Con <code>-d</code> Docker no te avisa de que el programa falló: solo te da un identificador.</p>
 
-<h2>3. Varios contenedores: Compose</h2>
+<h2>Examen del capítulo 4</h2>
+<div class="examen" data-cap="cap4" data-sigue="cap5" data-titulo="Capítulo 5 · Varios contenedores con Compose">
+<div class="pregunta" data-repaso="Primero lo de fuera" data-correcta="El 8080 de tu equipo lleva al 8000 del contenedor"
+  data-opciones="El 8080 del contenedor lleva al 8000 de tu equipo|El 8080 de tu equipo lleva al 8000 del contenedor|Abre los puertos del 8000 al 8080"
+  data-bien="Correcto. Primero lo de fuera (tu equipo) y después lo de dentro (el contenedor)."
+  data-mal="No. La regla es siempre la misma: primero lo de fuera, después lo de dentro.">
+<p><strong>Pregunta 1:</strong> ¿qué significa <code>-p 8080:8000</code>?</p></div>
+<div class="pregunta" data-repaso="Dos fallos" data-correcta="Cambiar el puerto de fuera, por ejemplo a 8081"
+  data-opciones="Cambiar el puerto de dentro|Cambiar el puerto de fuera, por ejemplo a 8081|Reinstalar la imagen"
+  data-bien="Correcto. Un puerto de tu equipo solo puede tener un dueño. Dentro, cada contenedor tiene el suyo y puede seguir en el 8000."
+  data-mal="No. El que choca es el puerto de tu equipo, que ya tiene dueño. Se cambia el de fuera; el de dentro sigue igual.">
+<p><strong>Pregunta 2:</strong> un segundo contenedor falla con <code>-p 8080:8000</code> porque el 8080 ya está ocupado. ¿Qué cambias?</p></div>
+<div class="pregunta" data-repaso="Regla para diagnosticar" data-correcta="Miro docker logs del contenedor"
+  data-opciones="Nada: si dio un identificador, funciona|Miro docker logs del contenedor|Borro la imagen y la bajo otra vez"
+  data-bien="Correcto. Con -d Docker solo devuelve un identificador. El motivo del fallo, como la contraseña que faltaba, está en los registros."
+  data-mal="No. Con -d Docker responde con un identificador aunque el programa falle después. El motivo se lee con docker logs.">
+<p><strong>Pregunta 3:</strong> arrancas una base de datos con <code>-d</code>, Docker te da un identificador, pero el contenedor aparece apagado. ¿Qué haces primero?</p></div>
+</div>
+
+</section>
+<section id="cap5">
+<h1>Capítulo 5 · Varios contenedores con Compose</h1>
+<p class="cap-info">Capítulo 5 de 8. Unos 3 minutos y medio. Al final hay un examen de tres preguntas que abre la Práctica 2.</p>
+<div class="cap-escuchar"></div>
+<p>Ya sabes hacer tu imagen, abrir un puerto y guardar datos en un volumen. Falta la última pieza: levantar todo junto.</p>
+
+<h2>Un archivo en vez de muchas órdenes</h2>
 <p>Un sistema real son varios contenedores: la aplicación, la base de datos, a veces más. Escribir cada <code>docker run</code> a mano es lento y se olvida.
 <strong>Compose</strong> guarda todo en un archivo, <code>compose.yaml</code>, y lo levanta con <code>docker compose up -d</code>.</p>
 <ul>
@@ -627,6 +742,8 @@ Con <code>-d</code> Docker no te avisa de que el programa falló: solo te da un 
 <li>Compose crea una red para ellos. Dentro de esa red se llaman <strong>por su nombre</strong>: la aplicación llega a la base de datos en <code>bd:3306</code>.</li>
 <li>El archivo se guarda con el código. Quien baja el proyecto lo levanta con una orden.</li>
 </ul>
+
+<h2>Levantar y apagar el proyecto</h2>
 <div class="lab" id="t2c"></div>
 
 <div class="pregunta" data-correcta="Se conservan" data-opciones="Se pierden|Se conservan|Depende de la suerte"
@@ -635,13 +752,32 @@ Con <code>-d</code> Docker no te avisa de que el programa falló: solo te da un 
 <p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker compose down</code> (sin más opciones). ¿Qué pasa con los datos de la base?</p></div>
 
 <h2>Qué sigue</h2>
-<p>Pasa a la <a href="#practica2">Práctica 2</a>: ocho retos, el último sin panel de ayuda.
-Al resolverlos se abre el <a href="#tema3">Tema 3 · Docker con un agente</a>.</p>
+<p>Aprueba el examen y pasa a la <a href="#practica2">Práctica 2</a>: ocho retos, el último sin panel de ayuda.
+Al resolverlos se abre el <a href="#cap6">capítulo 6 · Trabajar con un agente</a>.</p>
+
+<h2>Examen del capítulo 5</h2>
+<div class="examen" data-cap="cap5" data-sigue="practica2" data-titulo="Práctica 2 · Construir y conectar">
+<div class="pregunta" data-repaso="Un archivo en vez" data-correcta="Un contenedor"
+  data-opciones="Una imagen de Docker Hub|Un contenedor|Un volumen"
+  data-bien="Correcto. Cada servicio de compose.yaml se convierte en un contenedor cuando haces docker compose up."
+  data-mal="No. En Compose, cada servicio del archivo es un contenedor.">
+<p><strong>Pregunta 1:</strong> en <code>compose.yaml</code>, ¿qué es cada servicio?</p></div>
+<div class="pregunta" data-repaso="Un archivo en vez" data-correcta="Por su nombre de servicio: bd:3306"
+  data-opciones="Por la dirección de tu equipo|Por su nombre de servicio: bd:3306|No pueden hablar entre ellos"
+  data-bien="Correcto. Compose crea una red para el proyecto, y dentro de ella cada servicio se encuentra por su nombre."
+  data-mal="No. Compose crea una red propia y dentro de ella los servicios se llaman por su nombre, como bd.">
+<p><strong>Pregunta 2:</strong> dentro de un proyecto de Compose, ¿cómo llega la aplicación a la base de datos?</p></div>
+<div class="pregunta" data-repaso="Levantar y apagar" data-correcta="Borra también los volúmenes: se pierden los datos"
+  data-opciones="Lo mismo que down|Borra también los volúmenes: se pierden los datos|Solo apaga, sin borrar nada"
+  data-bien="Correcto. Con -v se van también los datos. Es la orden que nunca se ejecuta sin pensar."
+  data-mal="No. Mira el final del recorrido: con menos uve el volumen desapareció, y con él los datos de la base.">
+<p><strong>Pregunta 3:</strong> ¿qué hace <code>docker compose down -v</code> que no hace <code>docker compose down</code>?</p></div>
+</div>
 
 </section>
 <section id="practica2">
 <h1>Práctica 2 · Construir y conectar</h1>
-<p>Banco de pruebas del <a href="#tema2">Tema 2</a>: ocho retos con imágenes propias, puertos, variables, volúmenes y Compose.
+<p>Banco de pruebas de los <a href="#cap3">capítulos 3 a 5</a>: ocho retos con imágenes propias, puertos, variables, volúmenes y Compose.
 Las reglas son las mismas que en la <a href="#practica1">Práctica 1</a>.</p>
 <ul>
 <li>Recuerda: en <code>-p</code> y en <code>-v</code>, primero lo de fuera y después lo de dentro.</li>
@@ -651,17 +787,19 @@ Las reglas son las mismas que en la <a href="#practica1">Práctica 1</a>.</p>
 <div class="lab reto" id="reto2"></div>
 
 <h2>Qué sigue</h2>
-<p>Si resolviste los ocho, ya sabes leer y escribir lo básico de Docker. Ahora sí: el <a href="#tema3">Tema 3</a> enseña a dejar que un agente
+<p>Si resolviste los ocho, ya sabes leer y escribir lo básico de Docker. Ahora sí: desde el <a href="#cap6">capítulo 6</a> se enseña a dejar que un agente
 haga el trabajo pesado sin perder el control. Y los <a href="#ejercicios">ejercicios</a> son lo mismo, pero con Docker de verdad.</p>
 
 </section>
-<section id="tema3">
-<h1>Tema 3 · Docker con un agente</h1>
+<section id="cap6">
+<h1>Capítulo 6 · Trabajar con un agente</h1>
+<p class="cap-info">Capítulo 6 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre el capítulo 7.</p>
+<div class="cap-escuchar"></div>
 <p>Un <strong>agente de programación</strong> (aquí se usa Claude Code) es un programa de inteligencia artificial que no solo responde:
 <strong>lee tus archivos, escribe otros y ejecuta órdenes en la terminal</strong>. Con Docker eso cambia mucho el trabajo:
 el agente escribe el Dockerfile, construye, lee el error, corrige y vuelve a probar.</p>
 <p>Lo que no cambia: <strong>el responsable eres tú</strong>. El agente propone; tú decides qué se ejecuta y compruebas el resultado.
-Por eso hicieron falta los Temas 1 y 2.</p>
+Por eso hicieron falta los capítulos 1 a 5.</p>
 
 <h2>El ciclo de trabajo</h2>
 <p><img src="graficos/04-ciclo-con-agente.svg" alt="Pedir, leer el plan, aprobar órdenes, pedir evidencia y revisar los cambios"></p>
@@ -673,6 +811,13 @@ Por eso hicieron falta los Temas 1 y 2.</p>
 <li><strong>5. Revisar los cambios</strong> en los archivos antes de guardarlos en el repositorio.</li>
 </ul>
 
+<h2>El ciclo, con un ejemplo</h2>
+<p>Pides: «levanta este proyecto con Compose». El agente lee los archivos y responde con un plan: dos servicios, la aplicación y una base de datos,
+con un volumen para los datos. Lo lees y ves que quiere publicar también el puerto de la base de datos. Le dices que no hace falta.</p>
+<p>Después pide permiso para <code>docker compose up -d</code>. Lo apruebas, porque ya sabes qué va a crear.
+Dice que terminó. Le pides la salida de <code>docker compose ps</code> y la respuesta de la página.
+Por último, miras los archivos que escribió antes de guardarlos. Cinco pasos, y en ninguno firmaste a ciegas.</p>
+
 <h2>Cómo pedir</h2>
 <p>Un pedido corto obliga al agente a adivinar. Compara:</p>
 <blockquote><p><strong>Flojo:</strong> «Dockeriza este proyecto.»</p></blockquote>
@@ -682,6 +827,33 @@ Antes de escribir nada, lee el proyecto y dime tu plan. Condiciones: versión fi
 Al terminar, levántalo y enséñame la salida de <code>docker compose ps</code> y la respuesta de la página de inicio.»</p></blockquote>
 <p>El pedido bueno tiene cuatro partes: <strong>contexto</strong>, <strong>objetivo</strong>, <strong>condiciones</strong> y <strong>cómo se comprueba</strong>.</p>
 <div class="orden"><button type="button" data-copiar="Lee este proyecto y dime, sin cambiar nada todavía, qué haría falta para levantarlo con docker compose: qué servicios, qué imágenes con su versión, qué puertos, qué datos necesitan volumen y qué secretos hay. Espera mi visto bueno antes de escribir archivos.">Copiar un pedido para empezar</button></div>
+
+<h2>Examen del capítulo 6</h2>
+<div class="examen" data-cap="cap6" data-sigue="cap7" data-titulo="Capítulo 7 · Qué aprobar y qué revisar">
+<div class="pregunta" data-repaso="Capítulo 6" data-correcta="Tú: el agente propone y tú decides"
+  data-opciones="El agente, porque escribió el código|Tú: el agente propone y tú decides|Nadie: es automático"
+  data-bien="Correcto. El agente lee, escribe y ejecuta, pero quien aprueba y comprueba el resultado eres tú."
+  data-mal="No. El agente propone; tú decides qué se ejecuta y compruebas el resultado. El responsable no cambia.">
+<p><strong>Pregunta 1:</strong> cuando un agente trabaja con Docker por ti, ¿quién es el responsable del resultado?</p></div>
+<div class="pregunta" data-repaso="El ciclo de trabajo" data-correcta="Leer su plan antes de que toque nada"
+  data-opciones="Aprobar todo para ir más rápido|Leer su plan antes de que toque nada|Guardar los cambios en el repositorio"
+  data-bien="Correcto. Después de pedir viene leer el plan. Así corriges el rumbo antes de que haya cambios."
+  data-mal="No. Mira el ciclo: primero pedir, después leer el plan, y solo entonces aprobar órdenes.">
+<p><strong>Pregunta 2:</strong> le pediste algo al agente. ¿Qué haces justo después, según el ciclo de trabajo?</p></div>
+<div class="pregunta" data-repaso="Cómo pedir" data-correcta="Contexto, objetivo, condiciones y cómo se comprueba"
+  data-opciones="Que sea lo más corto posible|Contexto, objetivo, condiciones y cómo se comprueba|Muchas palabras técnicas"
+  data-bien="Correcto. Con esas cuatro partes el agente no tiene que adivinar y tú sabes cómo verificar que terminó."
+  data-mal="No. Un pedido corto obliga al agente a adivinar. El pedido bueno tiene cuatro partes: contexto, objetivo, condiciones y cómo se comprueba.">
+<p><strong>Pregunta 3:</strong> ¿qué tiene un buen pedido al agente?</p></div>
+</div>
+
+</section>
+<section id="cap7">
+<h1>Capítulo 7 · Qué aprobar y qué revisar</h1>
+<p class="cap-info">Capítulo 7 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre el capítulo 8.</p>
+<div class="cap-escuchar"></div>
+<p>El agente ya tiene un buen pedido y te mostró su plan. Ahora empieza a pedir permiso para ejecutar órdenes y a escribir archivos.
+Este capítulo es qué mirar en cada caso.</p>
 
 <h2>Qué órdenes aprobar</h2>
 <p>El agente pide permiso antes de ejecutar. No todas las órdenes pesan igual:</p>
@@ -696,7 +868,7 @@ Al terminar, levántalo y enséñame la salida de <code>docker compose ps</code>
 
 <div class="pregunta" data-correcta="Pregunto qué volúmenes borra y qué hay dentro" data-opciones="La apruebo: es una orden normal de compose|Pregunto qué volúmenes borra y qué hay dentro|La apruebo si es viernes"
   data-bien="Correcto. down -v borra los volúmenes del proyecto. Si ahí está la base de datos, se pierde."
-  data-mal="No. Recuerda el Tema 2: la opción -v de down borra los datos.">
+  data-mal="No. Recuerda el capítulo 5: la opción -v de down borra los datos.">
 <p><strong>Comprueba que lo entendiste:</strong> el agente quiere ejecutar <code>docker compose down -v</code> «para empezar limpio». ¿Qué haces?</p></div>
 
 <h2>Qué revisar en lo que escribe</h2>
@@ -710,6 +882,32 @@ Al terminar, levántalo y enséñame la salida de <code>docker compose ps</code>
 <li><strong>Sin ser administrador.</strong> Una línea <code>USER</code> para que el programa no corra como root.</li>
 <li><strong>Lo entiendes.</strong> Si hay una línea que no sabes explicar, pregúntale. Es gratis.</li>
 </ul>
+
+<h2>Examen del capítulo 7</h2>
+<div class="examen" data-cap="cap7" data-sigue="cap8" data-titulo="Capítulo 8 · Evidencia, reglas y cajas">
+<div class="pregunta" data-repaso="Qué órdenes aprobar" data-correcta="docker logs app"
+  data-opciones="docker logs app|docker volume rm datos|docker run --privileged miapp"
+  data-bien="Correcto. logs solo mira: no crea, no borra y no abre nada."
+  data-mal="No. volume rm borra datos y --privileged abre la caja. La que solo mira es docker logs.">
+<p><strong>Pregunta 1:</strong> ¿cuál de estas órdenes puedes aprobar sin problema?</p></div>
+<div class="pregunta" data-repaso="Qué órdenes aprobar" data-correcta="No la apruebo sin entender por qué hace falta"
+  data-opciones="La apruebo: es solo un volumen más|No la apruebo sin entender por qué hace falta|La apruebo si el agente dice que es seguro"
+  data-bien="Correcto. Montar el socket de Docker abre la caja: el contenedor podría manejar todo el Docker de tu equipo."
+  data-mal="No. Mira la tabla: montar /var/run/docker.sock está en «abren la caja». No se aprueba sin entender por qué.">
+<p><strong>Pregunta 2:</strong> el agente propone <code>-v /var/run/docker.sock:/var/run/docker.sock</code>. ¿Qué haces?</p></div>
+<div class="pregunta" data-repaso="Qué revisar en lo que escribe" data-correcta="Pedir una versión fija, como php:8.3-apache"
+  data-opciones="Nada: latest es siempre lo mejor|Pedir una versión fija, como php:8.3-apache|Quitar la línea FROM"
+  data-bien="Correcto. Con latest, mañana el mismo Dockerfile puede construir otra cosa. Una versión fija construye siempre lo mismo."
+  data-mal="No. latest cambia con el tiempo y mañana puede construir otra cosa. La lista pide versión fija.">
+<p><strong>Pregunta 3:</strong> el Dockerfile del agente empieza con <code>FROM php:latest</code>. ¿Qué le pides?</p></div>
+</div>
+
+</section>
+<section id="cap8">
+<h1>Capítulo 8 · Evidencia, reglas y cajas</h1>
+<p class="cap-info">Capítulo 8 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre la Práctica 3.</p>
+<div class="cap-escuchar"></div>
+<p>Último capítulo. El agente dice que terminó. Aquí ves cómo comprobarlo, cómo dejarle las reglas por escrito y cómo encerrarlo en una caja.</p>
 
 <h2>Pedir evidencia</h2>
 <p>El error más caro con un agente es creerle. No miente a propósito: a veces <strong>da por hecho lo que no comprobó</strong>.</p>
@@ -746,13 +944,32 @@ Docker tiene un catálogo de servidores MCP empaquetados como imágenes. La vent
 la herramienta corre aislada y no se instala nada en tu equipo. Y la misma precaución: revisar qué se le da a cada una.</p>
 
 <h2>Qué sigue</h2>
-<p>En la <a href="#practica3">Práctica 3</a> revisas seis propuestas de un agente y encuentras el problema de cada una.
+<p>Aprueba el examen y, en la <a href="#practica3">Práctica 3</a>, revisa seis propuestas de un agente y encuentra el problema de cada una.
 Después, el <a href="#ejercicios">ejercicio 4</a> es hacerlo de verdad con un proyecto.</p>
+
+<h2>Examen del capítulo 8</h2>
+<div class="examen" data-cap="cap8" data-sigue="practica3" data-titulo="Práctica 3 · Revisa al agente">
+<div class="pregunta" data-repaso="Pedir evidencia" data-correcta="Le pido la salida de docker compose ps y la respuesta real del servicio"
+  data-opciones="Le creo: no miente a propósito|Le pido la salida de docker compose ps y la respuesta real del servicio|Le pido que lo repita más fuerte"
+  data-bien="Correcto. No miente a propósito, pero a veces da por hecho lo que no comprobó. La evidencia es la salida real."
+  data-mal="No. El error más caro es creerle. «Funciona» se demuestra con la salida de las órdenes y la respuesta del servicio.">
+<p><strong>Pregunta 1:</strong> el agente dice «ya funciona». ¿Qué haces?</p></div>
+<div class="pregunta" data-repaso="Las reglas, por escrito" data-correcta="En el archivo CLAUDE.md de la carpeta del proyecto"
+  data-opciones="En el archivo CLAUDE.md de la carpeta del proyecto|Dentro del Dockerfile|En cada mensaje, porque no recuerda nada"
+  data-bien="Correcto. Claude Code lee CLAUDE.md al empezar, así que esas reglas valen para todas las sesiones."
+  data-mal="No. Las reglas que deben valer siempre se escriben en CLAUDE.md, en la carpeta del proyecto.">
+<p><strong>Pregunta 2:</strong> quieres que el agente nunca ejecute <code>down -v</code> sin preguntarte, en ninguna sesión. ¿Dónde lo escribes?</p></div>
+<div class="pregunta" data-repaso="El agente dentro de una caja" data-correcta="No: un contenedor aísla solo lo que no le das"
+  data-opciones="Sí: dentro de un contenedor todo es seguro|No: un contenedor aísla solo lo que no le das|Sí, si la imagen tiene versión fija"
+  data-bien="Correcto. Si le montas tu carpeta personal o el socket de Docker, la caja ya no protege."
+  data-mal="No. Un contenedor aísla solo lo que no le das. Con tu carpeta personal montada, el agente la puede tocar.">
+<p><strong>Pregunta 3:</strong> metes al agente en un contenedor, pero le montas tu carpeta personal. ¿Sigue protegido el resto de tu equipo?</p></div>
+</div>
 
 </section>
 <section id="practica3">
 <h1>Práctica 3 · Revisa al agente</h1>
-<p>Banco de pruebas del <a href="#tema3">Tema 3</a>. Aquí no escribes órdenes: <strong>lees lo que propuso un agente y decides</strong>.
+<p>Banco de pruebas de los <a href="#cap6">capítulos 6 a 8</a>. Aquí no escribes órdenes: <strong>lees lo que propuso un agente y decides</strong>.
 Es el trabajo real cuando se usa un agente: aprobar, corregir o rechazar.</p>
 <ul>
 <li>En cada reto hay algo que el agente escribió o quiere ejecutar.</li>
@@ -777,7 +994,7 @@ No es falta de capacidad. Es cómo se suele enseñar.</p>
 Pero sin la diferencia entre <strong>imagen</strong> (la plantilla) y <strong>contenedor</strong> (la plantilla en marcha),
 nada de lo que viene después se entiende.</p>
 <p><strong>Qué hacen los que avanzan:</strong> empiezan por el ciclo de vida más simple (crear, mirar, apagar,
-encender, borrar) hasta que les aburre. Es el <a href="#tema1">Tema 1</a>.</p>
+encender, borrar) hasta que les aburre. Son los <a href="#cap1">capítulos 1 y 2</a>.</p>
 <h3>2. No se leen los errores</h3>
 <p>Docker casi siempre dice qué pasa: «el nombre ya está en uso», «el puerto ya está ocupado»,
 «falta esta variable». El mensaje está en inglés y asusta, así que se busca otra orden en internet.</p>
@@ -792,7 +1009,7 @@ en contenedores. Hace falta: imagen, contenedor, puerto, volumen y Compose.</p>
 después: algo falla en el servidor, el agente propone borrar un volumen, y quien aprueba no sabe
 que ahí estaba la base de datos.</p>
 <p><strong>Qué hacen los que avanzan:</strong> aprenden a mano lo básico y luego usan el agente para ir más rápido,
-no para no saber. Antes de aprobar una orden, <strong>predicen</strong> qué va a hacer. Es el <a href="#tema3">Tema 3</a>.</p>
+no para no saber. Antes de aprobar una orden, <strong>predicen</strong> qué va a hacer. Son los <a href="#cap6">capítulos 6 a 8</a>.</p>
 <h3>5. Estudiar a ratos largos y separados</h3>
 <p>Tres horas un domingo y nada hasta el domingo siguiente: se olvida casi todo.</p>
 <p><strong>Qué hacen los que avanzan:</strong> 40 minutos al día, seis días. Ver la <a href="#ruta">ruta</a>.</p>
@@ -884,28 +1101,28 @@ agente sin firmar a ciegas.</p>
 <hr />
 <h2>Semana 1 — Imágenes y contenedores</h2>
 <ul>
-<li><strong>Leer (40 min):</strong> <a href="#tema1">Tema 1</a> con la narración guiada. <a href="#diagnostico">Por qué Docker se atasca</a>.</li>
+<li><strong>Leer (40 min):</strong> <a href="#cap1">Capítulos 1 y 2</a> con la narración guiada. <a href="#diagnostico">Por qué Docker se atasca</a>.</li>
 <li><strong>Practicar (1 h):</strong> <a href="#practica1">Práctica 1</a>, los seis retos. Repítelos al día siguiente sin pistas.</li>
 <li><strong>De verdad (2 h):</strong> instala Docker y haz el ejercicio <code>01-primer-contenedor</code>.</li>
 <li><strong>Listo cuando:</strong> explicas la diferencia entre <code>run</code> y <code>start</code>, y entre <code>stop</code> y <code>rm</code>, sin mirar.</li>
 </ul>
 <h2>Semana 2 — Tu propia imagen</h2>
 <ul>
-<li><strong>Leer (40 min):</strong> <a href="#tema2">Tema 2</a>, parte 1 (el Dockerfile).</li>
+<li><strong>Leer (40 min):</strong> <a href="#cap3">Capítulo 3</a> (el Dockerfile).</li>
 <li><strong>Practicar (1 h):</strong> <a href="#practica2">Práctica 2</a>, retos 1 a 3.</li>
 <li><strong>De verdad (2 h 20 min):</strong> ejercicio <code>02-tu-imagen</code>: construir, arrancar, cambiar el código y reconstruir.</li>
 <li><strong>Listo cuando:</strong> escribes de memoria un Dockerfile de seis líneas y dices qué hace cada una.</li>
 </ul>
 <h2>Semana 3 — Puertos, datos y Compose</h2>
 <ul>
-<li><strong>Leer (40 min):</strong> <a href="#tema2">Tema 2</a>, partes 2 y 3.</li>
+<li><strong>Leer (40 min):</strong> <a href="#cap4">Capítulos 4 y 5</a> (puertos, datos y Compose).</li>
 <li><strong>Practicar (1 h):</strong> <a href="#practica2">Práctica 2</a>, retos 4 a 8. El último es el examen.</li>
 <li><strong>De verdad (2 h 20 min):</strong> ejercicio <code>03-datos-y-compose</code>: dos servicios, un volumen, apagar y comprobar que los datos siguen.</li>
 <li><strong>Listo cuando:</strong> un contenedor se apaga solo y encuentras el motivo en menos de dos minutos.</li>
 </ul>
 <h2>Semana 4 — Trabajar con el agente</h2>
 <ul>
-<li><strong>Leer (1 h):</strong> <a href="#tema3">Tema 3</a>.</li>
+<li><strong>Leer (1 h):</strong> <a href="#cap6">Capítulos 6 a 8</a>.</li>
 <li><strong>Practicar (30 min):</strong> <a href="#practica3">Práctica 3</a>, los seis casos.</li>
 <li><strong>De verdad (2 h 30 min):</strong> ejercicio <code>04-con-agente</code>: pedir, leer el plan, aprobar, pedir evidencia y revisar.</li>
 <li><strong>Listo cuando:</strong> rechazas una orden del agente y sabes explicarle por qué.</li>
@@ -913,9 +1130,9 @@ agente sin firmar a ciegas.</p>
 <h2>Semana 5 — Un sistema tuyo en contenedores</h2>
 <ul>
 <li>Elige un proyecto tuyo pequeño que ya funcione sin Docker.</li>
-<li>Escribe el <code>CLAUDE.md</code> con tus reglas (hay un ejemplo en el Tema 3).</li>
+<li>Escribe el <code>CLAUDE.md</code> con tus reglas (hay un ejemplo en el capítulo 8).</li>
 <li>Pídele al agente el plan. Corrígelo. Después, que lo haga.</li>
-<li>Revisa con la lista del Tema 3. Apaga, enciende y comprueba que los datos siguen.</li>
+<li>Revisa con la lista del capítulo 7. Apaga, enciende y comprueba que los datos siguen.</li>
 <li><strong>Listo cuando:</strong> otra persona baja el proyecto y lo levanta con <code>docker compose up -d</code> sin preguntarte nada.</li>
 </ul>
 <h2>Semana 6 — El agente en una caja y repaso</h2>
@@ -933,7 +1150,7 @@ agente sin firmar a ciegas.</p>
 <hr />
 <h2>Si una semana se cae</h2>
 <p>No se empieza de nuevo. Se retoma en la misma semana con una sesión de 15 minutos.
-Volver al Tema 1 «para repasar» es justo la trampa de la que se quiere salir.</p>
+Volver al capítulo 1 «para repasar» es justo la trampa de la que se quiere salir.</p>
 </section>
 <section id="recursos">
 <h1>Recursos</h1>
@@ -1298,7 +1515,7 @@ docker run hello-world
 </code></pre>
 <p>Si la segunda orden saluda, todo funciona. Si dice que no puede conectarse, Docker no está abierto.</p>
 <h3>Qué hacer</h3>
-<p>Lo mismo que en el Tema 1, pero ahora es real. <strong>Antes de cada orden, di en voz alta qué va a responder.</strong></p>
+<p>Lo mismo que en los capítulos 1 y 2, pero ahora es real. <strong>Antes de cada orden, di en voz alta qué va a responder.</strong></p>
 <pre><code>docker run -d --name web -p 8080:80 nginx
 docker ps
 </code></pre>
@@ -1499,13 +1716,13 @@ es <strong>dirigir al agente</strong> para que lo haga bien.</p>
 <ul>
 <li>Lee el plan entero. Si algo no cumple tus condiciones, dilo ahora: corregir un plan es más barato que corregir archivos.</li>
 <li>Cuando empiece a pedir permiso para ejecutar órdenes, <strong>lee cada una y predice qué hará</strong> antes de aprobar.</li>
-<li>Usa la tabla «Qué órdenes aprobar» del Tema 3.</li>
+<li>Usa la tabla «Qué órdenes aprobar» del capítulo 7.</li>
 </ul>
 <h3>Parte 4 · Pedir evidencia y revisar (50 min)</h3>
 <ol>
 <li>Que te enseñe <code>docker compose ps</code> y la respuesta real de la página.</li>
 <li>Que añada una nota, haga <code>down</code> y <code>up -d</code>, y demuestre que la nota sigue.</li>
-<li>Revisa tú los archivos con la lista del Tema 3.</li>
+<li>Revisa tú los archivos con la lista del capítulo 7.</li>
 <li>Pasa la revisión automática desde la carpeta del curso:</li>
 </ol>
 <pre><code>python ejercicios/comprobar.py 4
@@ -1834,7 +2051,7 @@ window.rotular = (boton, icono, texto) => {
 const secciones = [...document.querySelectorAll("section")];
 const enlaces = [...document.querySelectorAll(".enlaces a")];
 // Prácticas: una página con requisito no se abre hasta completar su práctica (o saltarla a propósito).
-const REQUISITOS = {"tema2": "practica1", "tema3": "practica2"};
+const REQUISITOS = {"cap2": "cap1", "practica1": "cap2", "cap3": "practica1", "cap4": "cap3", "cap5": "cap4", "practica2": "cap5", "cap6": "practica2", "cap7": "cap6", "cap8": "cap7", "practica3": "cap8"};
 function practica() {
   try { return JSON.parse(localStorage.getItem("docker-practica") || "{}") || {}; } catch (e) { return {}; }
 }
@@ -1847,10 +2064,12 @@ window.candados = () => enlaces.forEach(a => {
   const id = a.getAttribute("href").slice(1);
   a.classList.toggle("cerrado", !!window.cerrado(id));
   a.classList.toggle("hecho", !!(practica().completas || {})[id]);
-  a.title = window.cerrado(id) ? "Se abre al completar la práctica anterior" : "";
+  a.title = window.cerrado(id) ? "Se abre al aprobar la página anterior" : "";
 });
+const ALIAS = {"tema1": "cap1", "tema2": "cap3", "tema3": "cap6"};
 function mostrar() {
   const id = location.hash.slice(1);
+  if (ALIAS[id]) { location.replace("#" + ALIAS[id]); return; }
   const falta = window.cerrado(id);
   if (falta && !/[?&]guion/.test(location.search)) { location.replace("#" + falta); return; }
   const actual = secciones.find(s => s.id === id) || secciones[0];
@@ -1888,7 +2107,8 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   });
 }));
 </script>
-<script>window.GRABADO = {};</script>
+<script>window.GRABADO = {"inicio":{"h":"1po0t2r","a":"audio/inicio.mp3","d":340.7,"b":[0.0,2.69,17.9,22.54,29.54,50.98,59.64,61.68,68.86,73.44,78.43,83.95,89.28,94.08,99.67,105.12,121.58,124.75,133.06,138.48,143.02,144.89,148.06,158.69,167.09,176.11,184.94,194.81,201.91,211.34,218.95,226.61,233.38,238.1,245.16,248.28,254.23,258.82,263.33,269.11,271.7,278.02,283.73,289.97,292.82,302.86,310.08,312.46,319.49,331.63,334.08,336.98]},"cap1":{"h":"10ycf92","a":"audio/cap1.mp3","d":234.41,"b":[0.0,2.93,11.95,29.74,41.04,43.15,60.14,71.81,74.81,83.23,89.45,96.24,103.44,105.7,116.88,[125.18,131.04,146.16,154.34,164.52,173.57,175.58,183.58],191.78,206.95,214.9,217.51,221.23,226.22]},"cap2":{"h":"1cwqlca","a":"audio/cap2.mp3","d":274.97,"b":[0.0,3.22,12.36,25.58,28.08,37.56,43.73,49.54,[56.76,65.47,74.54,76.58,81.77,88.99,93.48,101.23,108.98,115.97,125.4,134.71,142.56,150.1],157.08,159.89,162.98,168.24,174.24,179.5,185.78,190.51,195.12,200.04,204.84,211.49,213.79,233.88,235.75,251.52,254.16,259.99,267.82]},"practica1":{"h":"2if7tf","a":"audio/practica1.mp3","d":70.06,"b":[0.0,3.12,17.16,19.03,23.69,29.06,37.42,43.63,51.7,58.42,60.29]},"cap3":{"h":"mqckk7","a":"audio/cap3.mp3","d":221.93,"b":[0.0,3.24,12.17,18.82,34.32,37.9,41.09,44.71,49.58,52.44,59.23,62.66,71.86,78.43,84.86,93.7,97.66,105.72,113.45,115.8,[124.46,130.08,136.39,138.84,149.52,162.62,170.62,179.3,188.21,190.25],201.6,206.62,209.3,212.64,216.72]},"cap4":{"h":"q44zp1","a":"audio/cap4.mp3","d":271.15,"b":[0.0,4.2,13.58,22.82,26.21,35.38,43.37,57.36,64.54,67.03,[74.86,84.79,93.96,96.0,102.89,116.04,123.79,133.32,139.1,156.96,167.52,177.02,185.3,193.27,209.69,217.3],226.75,229.25,242.38,245.02,250.54,260.66]},"cap5":{"h":"14fxtkk","a":"audio/cap5.mp3","d":210.91,"b":[0.0,4.15,13.34,22.18,25.27,42.65,46.08,56.59,62.86,[65.52,72.07,75.05,86.09,101.35,105.46,109.87,119.62,127.22,135.46,150.72,160.78],169.61,177.94,179.81,190.82,193.51,198.65,205.3]},"practica2":{"h":"1fbppct","a":"audio/practica2.mp3","d":51.22,"b":[0.0,3.5,15.74,21.53,26.09,33.53,35.4]},"cap6":{"h":"ml1asq","a":"audio/cap6.mp3","d":188.04,"b":[0.0,3.55,12.48,32.86,44.88,47.16,51.62,55.06,61.18,66.72,71.98,74.74,94.3,116.76,118.63,123.7,126.94,160.44,167.23,169.92,176.3,183.98]},"cap7":{"h":"48i04x","a":"audio/cap7.mp3","d":198.86,"b":[0.0,3.6,12.55,24.24,26.45,32.62,37.39,46.97,56.9,68.78,85.22,93.29,101.42,103.82,112.39,123.5,132.67,143.04,149.4,156.74,162.86,170.69,173.33,177.96,191.35]},"cap8":{"h":"xqvuqt","a":"audio/cap8.mp3","d":188.45,"b":[0.0,4.25,13.32,23.78,25.8,33.7,39.79,45.02,50.45,53.09,61.87,64.56,76.73,85.94,93.62,100.82,109.51,119.57,123.34,148.42,150.29,162.31,164.95,170.5,179.3]},"practica3":{"h":"1lketx9","a":"audio/practica3.mp3","d":42.17,"b":[0.0,3.24,17.23,21.7,28.03,31.46,33.34]},"diagnostico":{"h":"n68gbt","a":"audio/diagnostico.mp3","d":176.76,"b":[0.0,2.3,19.94,22.27,26.21,41.74,53.69,56.66,69.46,83.16,86.69,101.57,107.9,111.94,127.01,140.9,144.65,150.1,156.74,159.58,165.82,171.53]},"ruta":{"h":"184zick","a":"audio/ruta.mp3","d":333.17,"b":[0.0,2.45,4.49,12.98,21.17,28.2,35.76,43.13,48.94,56.54,63.02,69.79,78.96,89.54,100.39,104.09,109.82,114.36,119.78,123.53,130.92,138.53,144.62,151.37,154.54,159.29,164.02,173.11,179.23,183.26,189.46,196.61,206.59,212.64,216.05,219.77,224.57,234.12,239.4,243.58,247.73,253.42,259.99,267.02,273.82,277.9,284.76,290.71,296.81,319.1,321.53]},"recursos":{"h":"qtc06o","a":"audio/recursos.mp3","d":219.84,"b":[0.0,1.9,18.38,21.72,24.94,31.85,39.55,45.53,52.68,56.64,59.86,67.97,75.22,79.32,85.42,88.27,91.49,98.62,105.86,109.44,116.02,119.23,125.52,131.09,137.47,145.1,152.74,156.55,163.18,173.21,175.39,178.61,184.27,189.38,195.48,198.79,206.78,212.11]},"chuleta":{"h":"ock6ps","a":"audio/chuleta.mp3","d":243.96,"b":[0.0,2.11,5.69,8.02,12.91,20.9,29.78,38.33,49.13,56.81,59.69,62.64,68.78,73.01,78.74,83.18,88.39,92.02,96.05,103.37,105.24,108.19,113.81,119.54,123.19,128.23,130.51,139.56,141.43,144.38,148.82,153.12,157.51,163.49,169.61,175.18,177.24,182.76,186.58,211.27,214.51,217.99,223.66,227.52,233.21,239.38]},"ejercicios":{"h":"pv4sva","a":"audio/ejercicios.mp3","d":536.71,"b":[0.0,1.97,15.22,20.66,24.6,30.53,32.62,39.24,42.7,45.53,53.71,55.58,64.3,70.49,72.36,80.26,87.14,98.14,107.83,109.73,115.78,119.09,124.18,132.6,134.47,141.1,149.06,150.94,159.89,174.34,186.05,193.32,205.34,207.24,216.34,220.46,225.65,238.56,240.43,243.91,249.86,256.78,259.34,275.57,277.44,282.94,284.81,296.76,310.22,321.72,330.31,332.21,337.44,340.54,350.64,361.42,366.07,376.25,380.02,389.09,394.08,398.16,402.7,411.6,417.91,421.82,426.79,431.47,437.04,441.05,445.08,450.94,455.28,470.26,472.15,479.66,482.3,489.17,498.34,505.1,511.7,526.03,534.72]},"progreso":{"h":"5ubk9d","a":"audio/progreso.mp3","d":77.98,"b":[0.0,1.87,5.09,6.96,14.28,22.44,29.74,37.73,42.86,50.78,53.74,60.31,62.62,69.7,69.7,71.59]}};</script>
+<script>window.CAPITULOS = {"clave": "docker-practica"};</script>
 <script>// Terminal simulada de Docker. No ejecuta Docker de verdad: imita lo que respondería, para poder
 // practicar en el navegador (también en el celular) sin instalar nada y sin romper nada.
 // La primera parte son funciones puras (probables con Node: node probar.js); la segunda, la pantalla.
@@ -2248,7 +2468,7 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
       return fin({ error: "Usage:  docker " + sub + " create|ls|rm", explica: "De docker " + sub + ", el simulador entiende create NOMBRE, ls y rm NOMBRE." });
     }
     if (sub === "compose") return fin(ordenCompose(e, args));
-    if (sub === "system" || sub === "prune") return fin({ error: "(el simulador no ejecuta docker system prune)", explica: "docker system prune borra de golpe todo lo que no esté en uso. Con -a y --volumes borra también imágenes y datos. Es una orden para pensarla dos veces: se ve en el Tema 3." });
+    if (sub === "system" || sub === "prune") return fin({ error: "(el simulador no ejecuta docker system prune)", explica: "docker system prune borra de golpe todo lo que no esté en uso. Con -a y --volumes borra también imágenes y datos. Es una orden para pensarla dos veces: se ve en el capítulo 7." });
     return fin({ error: "docker: unknown command: docker " + sub + "\n\nRun 'docker --help' for more information", explica: "El simulador no conoce esa orden. Escribe help para ver las que entiende." });
   }
 
@@ -2420,19 +2640,22 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
     raiz.guia = { correr, detener, pasos, aplicar, reiniciar };
   }
 
-  // Preguntas de predicción.
+  // Preguntas de predicción y de los exámenes de cada capítulo. Avisa con el evento "respuesta"
+  // (lo escucha capitulos.js para aprobar el examen y ofrecer el repaso).
   document.querySelectorAll(".pregunta").forEach(caja => {
     const fila = crear("div", "lab-botones"), resp = crear("p", "resp");
     resp.setAttribute("aria-live", "polite");
     caja.dataset.opciones.split("|").forEach(op => boton(fila, op, "", ev => {
       [...fila.children].forEach(b => b.classList.toggle("elegido", b === ev.currentTarget));
-      resp.textContent = op === caja.dataset.correcta ? caja.dataset.bien : caja.dataset.mal;
+      const bien = op === caja.dataset.correcta;
+      resp.textContent = bien ? caja.dataset.bien : caja.dataset.mal;
       if (window.narrador) window.narrador.decir(resp.textContent);
+      caja.dispatchEvent(new CustomEvent("respuesta", { bubbles: true, detail: { bien } }));
     }));
     caja.append(fila, resp);
   });
 
-  // ------------------------------ Terminales de los temas ------------------------------
+  // ------------------------------ Terminales de los capítulos ------------------------------
   const DOCKERFILE = "FROM python:3.13-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]";
   const COMPOSE = "services:\n  web:\n    build: .\n    ports:\n      - \"8080:8000\"\n    depends_on:\n      - bd\n  bd:\n    image: mysql:8.4\n    environment:\n      MYSQL_ROOT_PASSWORD: ${CLAVE_BD}\n    volumes:\n      - datos:/var/lib/mysql\nvolumes:\n  datos:";
   const CARPETA = { "app.py": "(el programa: un servidor web pequeño en el puerto 8000)", "requirements.txt": "flask==3.1.0", Dockerfile: DOCKERFILE };
@@ -2522,12 +2745,12 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   ]);
 })();
 </script>
-<script>// Prácticas: retos para comprobar lo aprendido antes de pasar al tema siguiente.
+<script>// Prácticas: retos para comprobar lo aprendido antes de pasar al capítulo siguiente.
 // Dos tipos de reto:
 //  - de terminal: hay un estado de partida, unas metas y un máximo de órdenes. Se escribe en la terminal simulada.
 //  - de revisión ("revisa al agente"): se muestra lo que propuso un agente y hay que encontrar el problema.
 // Lo resuelto se guarda en el navegador ("docker-practica"); al completar una práctica se abre
-// el tema que depende de ella (ver REQUISITOS en generar_html.py).
+// el capítulo que depende de ella (ver REQUISITOS en generar_html.py).
 (function () {
   const S = typeof module !== "undefined" ? require("./terminal.js") : window.labDocker;
   if (!S) return;
@@ -2550,7 +2773,7 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   const puerto = (e, n, p) => !!cont(e, n) && cont(e, n).puertos.includes(p);
 
   const MODULOS = [
-    { id: "practica1", raiz: "reto1", abre: "tema2", abreTitulo: "Tema 2 · Construir y conectar", retos: [
+    { id: "practica1", raiz: "reto1", abre: "cap3", abreTitulo: "Capítulo 3 · Tu propia imagen", retos: [
       { id: "p1-1", titulo: "Trae una imagen", mision: "Descarga la imagen de nginx. No arranques nada todavía.",
         metas: [{ texto: "imagen nginx guardada", ok: e => tieneImagen(e, "nginx") }, { texto: "ningún contenedor", ok: e => !e.contenedores.length }],
         max: 1, solucion: ["docker pull nginx"], pista: "Traer una imagen sin ejecutarla es «tirar» de ella: en inglés, pull.",
@@ -2579,7 +2802,7 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
         max: 2, solucion: ["docker rm web", "docker rmi nginx"], pista: "El orden importa: una imagen no se puede borrar mientras exista un contenedor que salió de ella.",
         bien: "Primero el contenedor, después la imagen. El error te lo habría dicho." },
     ] },
-    { id: "practica2", raiz: "reto2", abre: "tema3", abreTitulo: "Tema 3 · Docker con un agente", retos: [
+    { id: "practica2", raiz: "reto2", abre: "cap6", abreTitulo: "Capítulo 6 · Trabajar con un agente", retos: [
       { id: "p2-1", titulo: "Tu primera imagen", carpeta: CARPETA, mision: "En la carpeta hay un Dockerfile. Construye con él una imagen llamada miapp, versión 1.0.",
         metas: [{ texto: "imagen miapp:1.0", ok: e => tieneImagen(e, "miapp:1.0") }],
         max: 1, solucion: ["docker build -t miapp:1.0 ."], pista: "La orden lleva -t con el nombre y la versión, y termina con un punto: «esta carpeta».",
@@ -2814,6 +3037,208 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
   }
 
   MODULOS.forEach(modulo);
+})();
+</script>
+<script>// Capítulos con examen (mismo archivo en todos los cursos; viene de 2026-claude-computacioncuantica).
+//
+// Cada capítulo dura unos 4 minutos de narración y termina en un examen corto. El siguiente capítulo
+// queda cerrado hasta acertar todas las preguntas. Si fallas una, la respuesta explica por qué y
+// ofrece un repaso: lleva a la parte del capítulo que lo explica, o lo vuelve a narrar.
+//
+// Marcado que usa (lo arma generar_html.py / capitulos.py, o se escribe a mano):
+//   <div class="cap-escuchar"></div>                               botones Escuchar y Música
+//   <div class="examen" data-cap="id" data-sigue="id" data-titulo="Título del siguiente">
+//     <div class="pregunta" data-correcta="B" data-opciones="A|B|C" data-bien="..." data-mal="..."
+//          data-repaso="Texto de un título del capítulo"><p>Pregunta</p></div>
+//   </div>
+// Configuración (opcional): window.CAPITULOS = { clave: "curso-practica", requisitos: {id: idPrevio} }.
+// Si la página ya trae su propio sistema de candados (window.cerrado), solo se guarda lo aprobado.
+(function () {
+  if (typeof document === "undefined") return;
+  const CONF = window.CAPITULOS || {};
+  const CLAVE = CONF.clave || "cuantica-practica";
+  const GUION = /[?&]guion\b/.test(location.search);
+
+  function leer() {
+    let d = {};
+    try { d = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) {}
+    d.hechos = d.hechos || {}; d.completas = d.completas || {}; d.libre = d.libre || {};
+    return d;
+  }
+  function guardar(d) {
+    try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) {}
+    if (window.candados) window.candados();
+  }
+  const crear = (tag, clase, texto) => {
+    const el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto != null) el.textContent = texto;
+    return el;
+  };
+  const boton = (padre, texto, clase, accion, titulo) => {
+    const b = crear("button", clase, texto);
+    b.type = "button";
+    if (titulo) b.title = titulo;
+    b.addEventListener("click", accion);
+    padre.append(b);
+    return b;
+  };
+
+  // ---------- Candados (si la página no trae los suyos) ----------
+  if (!window.cerrado && CONF.requisitos) {
+    const REQ = CONF.requisitos;
+    const enlaces = [...document.querySelectorAll(".enlaces a")];
+    window.cerrado = id => {
+      const falta = REQ[id], d = leer();
+      return falta && !d.completas[falta] ? falta : null;
+    };
+    window.candados = () => enlaces.forEach(a => {
+      const id = a.getAttribute("href").slice(1);
+      a.classList.toggle("cerrado", !!window.cerrado(id));
+      a.classList.toggle("hecho", !!leer().completas[id]);
+      a.title = window.cerrado(id) ? "Se abre al aprobar el examen del capítulo anterior" : "";
+    });
+    // Si piden un capítulo cerrado, se muestra el primero que falta aprobar.
+    const vigilar = () => {
+      if (GUION) return;
+      let id = location.hash.slice(1), falta = window.cerrado(id), vueltas = 0;
+      while (falta && vueltas++ < 200) { id = falta; falta = window.cerrado(id); }
+      if (id !== location.hash.slice(1)) location.replace("#" + id);
+    };
+    addEventListener("hashchange", vigilar);
+    window.candados();
+    vigilar();
+    const estilo = crear("style");
+    estilo.textContent = `.enlaces a.cerrado { color: var(--suave); }
+.enlaces a.cerrado::after { content: " 🔒"; font-size: 12px; }
+.enlaces a.hecho::after { content: " ✓"; font-weight: 700; }`;
+    document.head.append(estilo);
+  }
+
+  // ---------- Botones de arriba: narrar el capítulo y música de fondo ----------
+  const narrarCapitulo = () => {
+    const menu = document.getElementById("narrar");
+    if (menu && menu.getAttribute("aria-pressed") !== "true") menu.click();
+  };
+  document.querySelectorAll(".cap-escuchar").forEach(caja => {
+    boton(caja, "▶ Escuchar el capítulo", "principal", narrarCapitulo,
+      "Una voz grabada lee el capítulo; sigue sonando con el celular bloqueado");
+    boton(caja, "♪ Música de fondo", "", () => {
+      const menu = document.getElementById("musica");
+      if (menu) menu.click();
+    }, "Música tranquila mientras estudias (elige la pista en el menú)");
+  });
+
+  // ---------- Repaso: lleva a la parte del capítulo que explica la pregunta ----------
+  function repasar(seccion, titulo) {
+    const objetivo = titulo && [...seccion.querySelectorAll("h1,h2,h3")]
+      .find(h => h.textContent.trim().toLowerCase().startsWith(titulo.trim().toLowerCase()));
+    const destino = objetivo || seccion.querySelector("h1") || seccion;
+    destino.scrollIntoView({ behavior: "smooth", block: "start" });
+    destino.classList.add("repaso");
+    setTimeout(() => destino.classList.remove("repaso"), 2500);
+  }
+
+  // ---------- Preguntas (si nadie más las armó) ----------
+  document.querySelectorAll(".examen .pregunta").forEach(caja => {
+    if (caja.querySelector("button")) return;            // ya las armó otro guion (laboratorio.js)
+    const fila = crear("div", "lab-botones"), resp = crear("p", "resp");
+    resp.setAttribute("aria-live", "polite");
+    caja.dataset.opciones.split("|").forEach(op => boton(fila, op, "", e => {
+      [...fila.children].forEach(b => b.classList.toggle("elegido", b === e.currentTarget));
+      const bien = op === caja.dataset.correcta;
+      resp.textContent = bien ? caja.dataset.bien : caja.dataset.mal;
+      if (window.narrador && window.narrador.decir) window.narrador.decir(resp.textContent, true);
+      caja.dispatchEvent(new CustomEvent("respuesta", { bubbles: true, detail: { bien } }));
+    }));
+    caja.append(fila, resp);
+  });
+
+  // ---------- Exámenes ----------
+  document.querySelectorAll(".examen").forEach(examen => {
+    const cap = examen.dataset.cap, sigue = examen.dataset.sigue, titulo = examen.dataset.titulo;
+    const seccion = examen.closest("section") || document.body;
+    const preguntas = [...examen.querySelectorAll(".pregunta")];
+    const estado = crear("p", "examen-estado"), fin = crear("div", "examen-fin");
+    estado.setAttribute("aria-live", "polite");
+    examen.append(estado, fin);
+    const bien = new Set();
+
+    // Debajo de cada pregunta, un lugar para el repaso cuando se falla.
+    preguntas.forEach(caja => caja.append(crear("div", "repaso-caja")));
+
+    function pintar() {
+      const aprobado = !!leer().completas[cap];
+      estado.hidden = aprobado;
+      estado.textContent = aprobado ? "" : "Llevas " + bien.size + " de " + preguntas.length +
+        " respuestas correctas." + (sigue ? " Acierta todas para abrir " + titulo + "." : "");
+      fin.hidden = !aprobado;
+      fin.replaceChildren();
+      if (aprobado) {
+        fin.append(crear("strong", "", "Capítulo aprobado. "));
+        if (sigue) {
+          const a = crear("a", "", "Sigue con " + titulo + " →");
+          a.href = "#" + sigue;
+          fin.append(a);
+        } else fin.append("Terminaste todos los capítulos.");
+      }
+    }
+
+    examen.addEventListener("respuesta", e => {
+      const caja = e.target.closest(".pregunta");
+      const acierto = e.detail.bien;
+      caja.classList.toggle("ok", acierto);
+      caja.classList.toggle("mal", !acierto);
+      acierto ? bien.add(caja) : bien.delete(caja);
+      const repaso = caja.querySelector(".repaso-caja");
+      repaso.replaceChildren();
+      if (!acierto) {
+        const tema = caja.dataset.repaso;
+        boton(repaso, tema ? "Repasar: " + tema : "Repasar el capítulo", "", () => repasar(seccion, tema),
+          "Vuelve a la parte del capítulo que lo explica");
+        boton(repaso, "▶ Escucharlo otra vez", "", () => { window.scrollTo(0, 0); narrarCapitulo(); },
+          "Vuelve a narrar el capítulo desde el principio");
+      }
+      if (bien.size === preguntas.length) {
+        const d = leer();
+        if (!d.completas[cap]) {
+          d.completas[cap] = true;
+          guardar(d);
+          if (window.narrador && window.narrador.decir)
+            window.narrador.decir(sigue ? "Capítulo aprobado. Ya puedes seguir con " + titulo + "." : "Capítulo aprobado.");
+        }
+      }
+      pintar();
+    });
+    addEventListener("hashchange", pintar);
+    pintar();
+  });
+
+  const estilo = crear("style");
+  estilo.textContent = `.cap-info { color: var(--suave); font-size: 15px; margin: -8px 0 6px; }
+.cap-escuchar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.cap-escuchar button { font-weight: 600; }
+.cap-escuchar button.principal { border-color: var(--acento); color: var(--acento); }
+.examen { border: 1px solid var(--borde); border-radius: 14px; padding: 6px 18px 14px; background: var(--papel); }
+.examen .pregunta { border-left: 4px solid var(--acento); background: var(--acento-suave); border-radius: 0 10px 10px 0;
+  padding: 12px 18px; margin: 14px 0; }
+.examen .pregunta p { margin: 0 0 10px; }
+.examen .pregunta .lab-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.examen .pregunta .lab-botones button.elegido { background: var(--acento-suave); border-color: var(--acento); color: var(--acento); }
+.examen .pregunta .resp { margin: 10px 0 0; }
+.examen .pregunta.ok { border-left-color: #1f8a4c; }
+.examen .pregunta.mal { border-left-color: #c2410c; }
+.repaso-caja { display: flex; flex-wrap: wrap; gap: 8px; }
+.repaso-caja:not(:empty) { margin-top: 10px; }
+.examen-estado { margin: 12px 0 0; font-size: 15px; color: var(--suave); }
+.examen-fin { margin: 14px 0 4px; padding: 12px 16px; border-left: 4px solid #1f8a4c; background: var(--acento-suave);
+  border-radius: 0 10px 10px 0; }
+.repaso { background: var(--acento-suave); box-shadow: 0 0 0 8px var(--acento-suave); border-radius: 4px; transition: background .4s; }
+@media (prefers-color-scheme: dark) {
+  .examen .pregunta.ok, .examen-fin { border-left-color: #5fd08f; }
+  .examen .pregunta.mal { border-left-color: #f59e0b; }
+}`;
+  document.head.append(estilo);
 })();
 </script>
 <script>// Música de fondo opcional. Varias fuentes, que se eligen en una lista y se recuerdan:
@@ -3303,7 +3728,9 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
 
   function bloques(seccion) {
     return [...seccion.querySelectorAll("h1,h2,h3,p,li,tr,.lab")].filter(el => {
-      if (el.closest("details,.lab-guia")) return false;
+      // Lo que cambia al responder (respuestas, avance del examen, repaso) no se narra: si no, la página
+      // dejaría de coincidir con la grabación.
+      if (el.closest("details,.lab-guia,.resp,.examen-estado,.examen-fin,.repaso-caja")) return false;
       if (el.matches(".lab")) return !!el.guia;
       if (el.closest(".lab")) return false;
       if (el.parentElement.closest("li,p,tr")) return false;      // ya se lee con su contenedor

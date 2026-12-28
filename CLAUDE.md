@@ -16,10 +16,12 @@ a mano: se cambia la fuente y se vuelve a generar.
 | Fuente | Qué es |
 |---|---|
 | `README.md`, `01-…md` a `04-…md`, `progreso.md` | Páginas de texto (Markdown) |
-| `tema1.html`, `tema2.html`, `tema3.html` | Temas (fragmentos HTML). Los estilos de la terminal y de los retos están al inicio de `tema1.html` |
-| `terminal.js` | Simulador de Docker (`ejecutar(estado, línea)`: función pura, probable con Node), la terminal en pantalla, los recorridos guiados de cada tema y las preguntas |
-| `practica1.html` a `practica3.html` | Páginas con el banco de retos de cada tema |
-| `practica.js` | Retos (`MODULOS`). De terminal: `inicio`, `metas`, `max`, `solucion`. De revisión («revisa al agente»): `codigo`, `opciones`, `correcta`. Lo resuelto se guarda en el navegador. `REQUISITOS` en `generar_html.py` dice qué página queda cerrada hasta completar qué práctica |
+| `capitulos/cap1.html` a `cap8.html` | Capítulos de unos 4 minutos de narración (fragmentos HTML). Cada uno empieza con `<h1>`, `<p class="cap-info">` y `<div class="cap-escuchar"></div>` (botones Escuchar y Música) y termina en `<div class="examen" data-cap data-sigue data-titulo>` con tres `.pregunta` (`data-correcta`, `data-opciones`, `data-bien`, `data-mal`, `data-repaso` = inicio de un título de ese capítulo). Antes eran `tema1-3.html`: `ALIAS` en `generar_html.py` redirige `#tema1`→`#cap1`, `#tema2`→`#cap3`, `#tema3`→`#cap6` |
+| `estilos.html` | Estilos de las terminales, los retos y las preguntas (comunes a capítulos y prácticas) |
+| `capitulos.js` | Exámenes: al acertar las tres preguntas guarda el capítulo como aprobado en `docker-practica` (la misma clave que las prácticas; los candados de la plantilla la leen) y abre el siguiente. Al fallar, botones «Repasar» y «Escucharlo otra vez». Es el mismo archivo en todos los cursos: copiarlo de `2026-claude-agentes`, no editarlo aquí |
+| `terminal.js` | Simulador de Docker (`ejecutar(estado, línea)`: función pura, probable con Node), la terminal en pantalla, los recorridos guiados de cada capítulo y las preguntas (las arma y dispara el evento `respuesta` que escucha `capitulos.js`) |
+| `practica1.html` a `practica3.html` | Páginas con el banco de retos de cada bloque de capítulos |
+| `practica.js` | Retos (`MODULOS`). De terminal: `inicio`, `metas`, `max`, `solucion`. De revisión («revisa al agente»): `codigo`, `opciones`, `correcta`. Lo resuelto se guarda en el navegador. `REQUISITOS` en `generar_html.py` encadena todo: cap1 → cap2 → práctica 1 → cap3 → cap4 → cap5 → práctica 2 → cap6 → cap7 → cap8 → práctica 3 |
 | `probar.js` | Comprueba con Node que cada reto tiene solución dentro del máximo |
 | `ejercicios/` | Ejercicios con Docker de verdad: una carpeta por semana con `LEEME.md` y sus archivos. `comprobar.py` los corrige (solo mira) |
 | `generar_graficos.py`, `graficos/` | Gráficos SVG (sin bibliotecas) |
@@ -37,7 +39,10 @@ python generar_audio.py       # opcional: graba la narración (envía el texto a
 ## Reglas
 
 - Después de cambiar algo: `python generar_html.py` y subir también `index.html`.
-- Añadir una página: agregarla a `PAGINAS` en `generar_html.py`.
+- Añadir una página: agregarla a `PAGINAS` en `generar_html.py` (y a `REQUISITOS` si va en la cadena).
+- Capítulos: de 3 a 4,5 minutos de narración grabada (máximo ~5). Tras cambiar un capítulo, `python generar_audio.py` y mirar la duración que imprime; si pasa de 5 minutos, partirlo.
+- Cada simulador va en el capítulo cuyo texto lo explica; cada `id` que usa `terminal.js` debe existir una sola vez.
+- Preguntas de examen: en español claro, que se respondan con ese capítulo solo, de entender y no de memoria.
 - Añadir o cambiar un reto: editar `MODULOS` en `practica.js` y pasar `node probar.js`.
 - Un recorrido guiado pulsa botones por su texto: toda orden de un paso `pulsa` debe estar en los `chips` de esa terminal.
 - El simulador imita, no ejecuta. Los mensajes de error deben parecerse a los de Docker de verdad, y la explicación en español

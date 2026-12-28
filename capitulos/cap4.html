@@ -1,0 +1,40 @@
+<h1>Capítulo 4 · Puertos, variables y datos</h1>
+<p class="cap-info">Capítulo 4 de 8. Unos 4 minutos y medio. Al final hay un examen de tres preguntas que abre el capítulo 5.</p>
+<div class="cap-escuchar"></div>
+<p>En el capítulo 3 tu programa quedó en marcha, pero encerrado: desde el navegador no se podía entrar. Aquí lo conectas con el mundo.</p>
+
+<h2>Primero lo de fuera, después lo de dentro</h2>
+<p>Tres opciones de <code>docker run</code> que conectan el contenedor con el mundo. Las tres se escriben igual: <strong>primero lo de fuera, después lo de dentro</strong>.</p>
+<ul>
+<li><code>-p 8080:8000</code> — el puerto 8080 <strong>de tu equipo</strong> lleva al puerto 8000 <strong>del contenedor</strong>.</li>
+<li><code>-v datos:/var/lib/mysql</code> — el volumen <code>datos</code> (fuera) se ve dentro como la carpeta <code>/var/lib/mysql</code>.</li>
+<li><code>-e CLAVE=valor</code> — le pasa una variable de configuración al programa, por ejemplo una contraseña.</li>
+</ul>
+<p><img src="graficos/03-puertos-y-volumenes.svg" alt="El puerto del equipo lleva al puerto del contenedor; el volumen guarda los datos fuera"></p>
+
+<h2>Dos fallos a propósito</h2>
+<p>En el recorrido hay dos fallos <strong>a propósito</strong>. Son los dos más comunes de Docker, y los dos se resuelven leyendo.</p>
+<div class="lab" id="t2b"></div>
+
+<h2>Regla para diagnosticar</h2>
+<p>Si un contenedor no está, mira <code>docker ps -a</code>. Si está apagado, mira <code>docker logs</code>.
+Con <code>-d</code> Docker no te avisa de que el programa falló: solo te da un identificador.</p>
+
+<h2>Examen del capítulo 4</h2>
+<div class="examen" data-cap="cap4" data-sigue="cap5" data-titulo="Capítulo 5 · Varios contenedores con Compose">
+<div class="pregunta" data-repaso="Primero lo de fuera" data-correcta="El 8080 de tu equipo lleva al 8000 del contenedor"
+  data-opciones="El 8080 del contenedor lleva al 8000 de tu equipo|El 8080 de tu equipo lleva al 8000 del contenedor|Abre los puertos del 8000 al 8080"
+  data-bien="Correcto. Primero lo de fuera (tu equipo) y después lo de dentro (el contenedor)."
+  data-mal="No. La regla es siempre la misma: primero lo de fuera, después lo de dentro.">
+<p><strong>Pregunta 1:</strong> ¿qué significa <code>-p 8080:8000</code>?</p></div>
+<div class="pregunta" data-repaso="Dos fallos" data-correcta="Cambiar el puerto de fuera, por ejemplo a 8081"
+  data-opciones="Cambiar el puerto de dentro|Cambiar el puerto de fuera, por ejemplo a 8081|Reinstalar la imagen"
+  data-bien="Correcto. Un puerto de tu equipo solo puede tener un dueño. Dentro, cada contenedor tiene el suyo y puede seguir en el 8000."
+  data-mal="No. El que choca es el puerto de tu equipo, que ya tiene dueño. Se cambia el de fuera; el de dentro sigue igual.">
+<p><strong>Pregunta 2:</strong> un segundo contenedor falla con <code>-p 8080:8000</code> porque el 8080 ya está ocupado. ¿Qué cambias?</p></div>
+<div class="pregunta" data-repaso="Regla para diagnosticar" data-correcta="Miro docker logs del contenedor"
+  data-opciones="Nada: si dio un identificador, funciona|Miro docker logs del contenedor|Borro la imagen y la bajo otra vez"
+  data-bien="Correcto. Con -d Docker solo devuelve un identificador. El motivo del fallo, como la contraseña que faltaba, está en los registros."
+  data-mal="No. Con -d Docker responde con un identificador aunque el programa falle después. El motivo se lee con docker logs.">
+<p><strong>Pregunta 3:</strong> arrancas una base de datos con <code>-d</code>, Docker te da un identificador, pero el contenedor aparece apagado. ¿Qué haces primero?</p></div>
+</div>

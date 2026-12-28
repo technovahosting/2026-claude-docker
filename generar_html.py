@@ -14,11 +14,16 @@ AQUI = Path(__file__).parent
 
 PAGINAS = [
     ("inicio", "Inicio", "README.md"),
-    ("tema1", "Tema 1 · Desde cero", "tema1.html"),
+    ("cap1", "Cap. 1 · Qué es Docker", "capitulos/cap1.html"),
+    ("cap2", "Cap. 2 · El ciclo de vida", "capitulos/cap2.html"),
     ("practica1", "Práctica 1 · Contenedores", "practica1.html"),
-    ("tema2", "Tema 2 · Construir y conectar", "tema2.html"),
+    ("cap3", "Cap. 3 · Tu propia imagen", "capitulos/cap3.html"),
+    ("cap4", "Cap. 4 · Puertos y datos", "capitulos/cap4.html"),
+    ("cap5", "Cap. 5 · Compose", "capitulos/cap5.html"),
     ("practica2", "Práctica 2 · Construir", "practica2.html"),
-    ("tema3", "Tema 3 · Con un agente", "tema3.html"),
+    ("cap6", "Cap. 6 · Con un agente", "capitulos/cap6.html"),
+    ("cap7", "Cap. 7 · Aprobar y revisar", "capitulos/cap7.html"),
+    ("cap8", "Cap. 8 · Evidencia y cajas", "capitulos/cap8.html"),
     ("practica3", "Práctica 3 · Revisa al agente", "practica3.html"),
     ("diagnostico", "Por qué se atasca", "01-por-que-te-atascas.md"),
     ("ruta", "Ruta y carga horaria", "02-ruta-6-semanas.md"),
@@ -27,8 +32,14 @@ PAGINAS = [
     ("ejercicios", "Ejercicios", None),
     ("progreso", "Progreso", "progreso.md"),
 ]
-# Página que no se abre hasta completar una práctica (los retos están en practica.js).
-REQUISITOS = {"tema2": "practica1", "tema3": "practica2"}
+# Página que no se abre hasta completar otra: cada capítulo (unos 4 minutos de narración) termina
+# en un examen (capitulos.js) y cada práctica en sus retos (practica.js). Lo que exige cada página:
+REQUISITOS = {"cap2": "cap1", "practica1": "cap2", "cap3": "practica1", "cap4": "cap3", "cap5": "cap4",
+              "practica2": "cap5", "cap6": "practica2", "cap7": "cap6", "cap8": "cap7", "practica3": "cap8"}
+# Direcciones viejas (antes de los capítulos) que siguen funcionando.
+ALIAS = {"tema1": "cap1", "tema2": "cap3", "tema3": "cap6"}
+# capitulos.js guarda los exámenes aprobados en la misma clave que las prácticas (los candados la leen).
+CAPITULOS = {"clave": "docker-practica"}
 ANCLA_POR_ARCHIVO = {archivo: ancla for ancla, _, archivo in PAGINAS if archivo}
 
 
@@ -95,6 +106,8 @@ for ancla, titulo, archivo in PAGINAS:
                    '<textarea id="notas" rows="10" placeholder="Fecha, minutos, qué hice, qué no entendí..."></textarea>')
     secciones.append(f'<section id="{ancla}">\n{cuerpo}\n</section>')
     menu.append(f'<a href="#{ancla}">{titulo}</a>')
+
+secciones.insert(0, (AQUI / "estilos.html").read_text(encoding="utf-8"))   # estilos de terminales, retos y preguntas
 
 PLANTILLA = """<!DOCTYPE html>
 <html lang="es">
@@ -364,10 +377,12 @@ window.candados = () => enlaces.forEach(a => {
   const id = a.getAttribute("href").slice(1);
   a.classList.toggle("cerrado", !!window.cerrado(id));
   a.classList.toggle("hecho", !!(practica().completas || {})[id]);
-  a.title = window.cerrado(id) ? "Se abre al completar la práctica anterior" : "";
+  a.title = window.cerrado(id) ? "Se abre al aprobar la página anterior" : "";
 });
+const ALIAS = __ALIAS__;
 function mostrar() {
   const id = location.hash.slice(1);
+  if (ALIAS[id]) { location.replace("#" + ALIAS[id]); return; }
   const falta = window.cerrado(id);
   if (falta && !/[?&]guion\b/.test(location.search)) { location.replace("#" + falta); return; }
   const actual = secciones.find(s => s.id === id) || secciones[0];
@@ -412,11 +427,12 @@ document.querySelectorAll("button[data-copiar]").forEach(b => b.addEventListener
 INDICE_AUDIO = AQUI / "audio" / "indice.json"     # lo crea generar_audio.py (narración grabada)
 GRABADO = INDICE_AUDIO.read_text(encoding="utf-8") if INDICE_AUDIO.exists() else "{}"
 GUIONES = "<script>window.GRABADO = " + GRABADO.strip() + ";</script>\n"
+GUIONES += "<script>window.CAPITULOS = " + json.dumps(CAPITULOS) + ";</script>\n"
 GUIONES += "".join("<script>" + (AQUI / nombre).read_text(encoding="utf-8") + "</script>\n"
-                   for nombre in ("terminal.js", "practica.js", "musica.js", "voz.js", "narracion.js", "estudio.js"))
+                   for nombre in ("terminal.js", "practica.js", "capitulos.js", "musica.js", "voz.js", "narracion.js", "estudio.js"))
 PLANTILLA = PLANTILLA.replace("</script>\n</body>", "</script>\n" + GUIONES + "</body>")
 PLANTILLA = re.sub(r"__I_(\w+?)__", r'<svg class="ico" aria-hidden="true"><use href="#i-\1"/></svg>', PLANTILLA)
-PLANTILLA = PLANTILLA.replace("__REQUISITOS__", json.dumps(REQUISITOS))
+PLANTILLA = PLANTILLA.replace("__REQUISITOS__", json.dumps(REQUISITOS)).replace("__ALIAS__", json.dumps(ALIAS))
 salida = PLANTILLA.replace("__MENU__", "\n  ".join(menu)).replace("__SECCIONES__", "\n".join(secciones))
 (AQUI / "index.html").write_text(salida, encoding="utf-8")
 print(f"index.html generado ({len(salida) // 1024} KB, {len(PAGINAS)} secciones)")

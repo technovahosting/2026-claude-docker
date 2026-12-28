@@ -1,0 +1,54 @@
+<h1>Capítulo 1 · Qué es Docker</h1>
+<p class="cap-info">Capítulo 1 de 8. Unos 4 minutos. Al final hay un examen de tres preguntas que abre el capítulo 2.</p>
+<div class="cap-escuchar"></div>
+<p>Para empezar <strong>no hace falta saber de servidores ni de Linux</strong>. Hace falta saber abrir una terminal y escribir una orden.
+Tampoco hace falta instalar nada todavía: en esta página hay una <strong>terminal simulada</strong>. Responde como Docker, pero no toca tu equipo.</p>
+<p class="nota">¿Primera vez? Pulsa <strong>▶ Escuchar el capítulo</strong>: una voz lee la página y, al llegar a cada terminal,
+escribe las órdenes sola y cuenta qué pasa.</p>
+
+<h2>Para qué sirve Docker</h2>
+<p>Un programa necesita cosas alrededor: una versión de PHP o de Python, bibliotecas, una base de datos, archivos de configuración.
+En tu equipo funciona. En el servidor, o en el equipo de un compañero, falta algo y no arranca.</p>
+<p><strong>Docker mete el programa y todo lo que necesita en una caja.</strong> La caja se ejecuta igual en cualquier equipo que tenga Docker.
+Ya no se instala el programa: se arranca la caja.</p>
+
+<h2>Las dos palabras que hay que distinguir</h2>
+<ul>
+<li>Una <strong>imagen</strong> es la caja cerrada y guardada: una plantilla. No hace nada. Solo ocupa disco.</li>
+<li>Un <strong>contenedor</strong> es una imagen puesta en marcha: un programa ejecutándose, aislado del resto.</li>
+<li>De una misma imagen puedes arrancar muchos contenedores, como de un mismo molde salen muchas piezas.</li>
+<li>Las imágenes se descargan de un almacén público llamado <strong>Docker Hub</strong>, o las construyes tú (capítulo 3).</li>
+</ul>
+<p><img src="graficos/01-imagen-y-contenedor.svg" alt="Una imagen es la plantilla; de ella salen varios contenedores"></p>
+
+<h2>Tu primer contenedor</h2>
+<p>La orden más importante es <code>docker run</code>, seguida del nombre de una imagen. Hace tres cosas: baja la imagen si no la tienes,
+crea un contenedor y lo arranca.</p>
+<p>Pruébalo. Debajo de la pantalla negra verás siempre qué hay en Docker: imágenes, contenedores y volúmenes.</p>
+<div class="lab" id="t1a"></div>
+<p><strong>Un contenedor vive mientras vive su programa.</strong> El de <code>hello-world</code> saluda y termina, así que el contenedor se detiene.
+No se borra: queda apagado. Por eso <code>docker ps</code> no lo muestra y <code>docker ps -a</code> sí.</p>
+
+<div class="pregunta" data-correcta="Dos" data-opciones="Uno|Dos|Ninguno"
+  data-bien="Correcto. Cada docker run crea un contenedor nuevo. La imagen, en cambio, sigue siendo una sola."
+  data-mal="No. Pruébalo arriba: pulsa dos veces docker run hello-world y después docker ps -a.">
+<p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker run hello-world</code> dos veces. ¿Cuántos contenedores hay después?</p></div>
+
+<h2>Examen del capítulo 1</h2>
+<div class="examen" data-cap="cap1" data-sigue="cap2" data-titulo="Capítulo 2 · El ciclo de vida">
+<div class="pregunta" data-repaso="Para qué sirve Docker" data-correcta="Que el programa arranque igual en cualquier equipo"
+  data-opciones="Que el programa vaya más rápido|Que el programa arranque igual en cualquier equipo|Que no haga falta una terminal"
+  data-bien="Correcto. La caja lleva el programa y todo lo que necesita, así que arranca igual en cualquier equipo con Docker."
+  data-mal="No. Docker no acelera el programa ni quita la terminal: mete el programa con todo lo que necesita en una caja que funciona igual en todas partes.">
+<p><strong>Pregunta 1:</strong> ¿qué problema resuelve Docker?</p></div>
+<div class="pregunta" data-repaso="Las dos palabras" data-correcta="La imagen es la plantilla; el contenedor, la imagen en marcha"
+  data-opciones="Son dos nombres de lo mismo|La imagen es la plantilla; el contenedor, la imagen en marcha|El contenedor es la plantilla; la imagen, el programa en marcha"
+  data-bien="Correcto. La imagen es el molde guardado; cada contenedor es una pieza sacada de ese molde y puesta en marcha."
+  data-mal="No. La imagen no hace nada: solo está guardada. El contenedor es esa imagen ejecutándose.">
+<p><strong>Pregunta 2:</strong> ¿qué diferencia hay entre una imagen y un contenedor?</p></div>
+<div class="pregunta" data-repaso="Tu primer contenedor" data-correcta="Usar docker ps -a: está detenido, no borrado"
+  data-opciones="Nada: el contenedor se borró solo|Usar docker ps -a: está detenido, no borrado|Volver a instalar Docker"
+  data-bien="Correcto. Su programa terminó, así que el contenedor se apagó. docker ps solo muestra los que están en marcha; docker ps -a muestra todos."
+  data-mal="No. El contenedor sigue existiendo, apagado. docker ps solo lista los que están en marcha.">
+<p><strong>Pregunta 3:</strong> ejecutaste <code>docker run hello-world</code> y <code>docker ps</code> sale vacío. ¿Qué haces para ver el contenedor?</p></div>
+</div>

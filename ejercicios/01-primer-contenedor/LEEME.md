@@ -17,7 +17,7 @@ Si la segunda orden saluda, todo funciona. Si dice que no puede conectarse, Dock
 
 ## Qué hacer
 
-Lo mismo que en el Tema 1, pero ahora es real. **Antes de cada orden, di en voz alta qué va a responder.**
+Lo mismo que en los capítulos 1 y 2, pero ahora es real. **Antes de cada orden, di en voz alta qué va a responder.**
 
 ```
 docker run -d --name web -p 8080:80 nginx

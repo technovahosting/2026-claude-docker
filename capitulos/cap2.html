@@ -1,0 +1,61 @@
+<h1>Capítulo 2 · El ciclo de vida</h1>
+<p class="cap-info">Capítulo 2 de 8. Unos 4 minutos y medio. Al final hay un examen de tres preguntas que abre la Práctica 1.</p>
+<div class="cap-escuchar"></div>
+<p>En el capítulo 1 viste un contenedor que saluda y se apaga. Aquí verás uno que se queda en marcha, y todo lo que se le puede hacer:
+mirarlo, leer lo que escribe, apagarlo, encenderlo y borrarlo.</p>
+
+<h2>Un programa que no termina</h2>
+<p>Un servidor web no saluda y se va: se queda esperando visitas. Para eso hay dos opciones nuevas, que van <strong>antes</strong> del nombre de la imagen:</p>
+<ul>
+<li><code>-d</code> lo deja en <strong>segundo plano</strong>. Sin ella, la terminal se queda ocupada.</li>
+<li><code>--name web</code> le pone un <strong>nombre</strong>. Sin ella, Docker inventa uno.</li>
+</ul>
+<p>Después, el ciclo de vida completo: mirar, leer lo que escribe, apagar, encender y borrar.</p>
+<div class="lab" id="t1b"></div>
+
+<h2>Las ocho órdenes de este tema</h2>
+<div class="tabla"><table>
+<tr><th>Orden</th><th>Qué hace</th></tr>
+<tr><td><code>docker run IMAGEN</code></td><td>Crea un contenedor nuevo y lo arranca</td></tr>
+<tr><td><code>docker ps</code> · <code>docker ps -a</code></td><td>Lista los contenedores en marcha · todos</td></tr>
+<tr><td><code>docker logs NOMBRE</code></td><td>Muestra lo que escribió el programa de dentro</td></tr>
+<tr><td><code>docker stop NOMBRE</code></td><td>Apaga un contenedor. Sigue existiendo</td></tr>
+<tr><td><code>docker start NOMBRE</code></td><td>Enciende uno que ya existe</td></tr>
+<tr><td><code>docker rm NOMBRE</code></td><td>Borra un contenedor</td></tr>
+<tr><td><code>docker images</code></td><td>Lista las imágenes guardadas</td></tr>
+<tr><td><code>docker rmi IMAGEN</code></td><td>Borra una imagen</td></tr>
+</table></div>
+
+<div class="pregunta" data-correcta="docker start web" data-opciones="docker run web|docker start web|docker run --name web nginx"
+  data-bien="Correcto. start enciende el contenedor que ya existe. run crearía uno nuevo, y con ese nombre daría error."
+  data-mal="No. run siempre crea un contenedor nuevo: el nombre web ya está ocupado. Para encender uno que existe se usa otra orden.">
+<p><strong>Otra:</strong> el contenedor <code>web</code> existe y está detenido. ¿Con qué orden lo enciendes?</p></div>
+
+<h2>Dónde entra el agente</h2>
+<p>Un agente de programación, como Claude Code, puede escribir estas órdenes por ti. Pero tú eres quien aprueba cada una.
+<strong>Si no sabes leer lo que propone, no estás dirigiendo: estás firmando sin leer.</strong>
+Por eso los primeros capítulos son a mano, y desde el <a href="#cap6">capítulo 6</a> se trabaja con el agente.</p>
+
+<h2>Qué sigue</h2>
+<p>Aprueba el examen y comprueba que lo dominas en la <a href="#practica1">Práctica 1</a>: seis retos cortos en la misma terminal.
+Al resolverlos se abre el <a href="#cap3">capítulo 3 · Tu propia imagen</a>.
+Cuando quieras hacerlo de verdad, instala Docker con el primer <a href="#ejercicios">ejercicio</a>.</p>
+
+<h2>Examen del capítulo 2</h2>
+<div class="examen" data-cap="cap2" data-sigue="practica1" data-titulo="Práctica 1 · Contenedores">
+<div class="pregunta" data-repaso="Un programa que no termina" data-correcta="Deja el contenedor en segundo plano y la terminal libre"
+  data-opciones="Borra el contenedor al terminar|Deja el contenedor en segundo plano y la terminal libre|Le pone un nombre al contenedor"
+  data-bien="Correcto. Con -d el contenedor sigue en marcha por detrás y tú puedes seguir escribiendo órdenes. El nombre se pone con --name."
+  data-mal="No. -d significa segundo plano: el contenedor sigue en marcha y la terminal queda libre. El nombre se pone con --name.">
+<p><strong>Pregunta 1:</strong> en <code>docker run -d --name web nginx</code>, ¿qué hace <code>-d</code>?</p></div>
+<div class="pregunta" data-repaso="Las ocho órdenes" data-correcta="docker logs web"
+  data-opciones="docker ps web|docker logs web|docker images web"
+  data-bien="Correcto. logs muestra lo que escribió el programa de dentro del contenedor."
+  data-mal="No. docker ps lista contenedores y docker images lista imágenes. Lo que escribe el programa se ve con logs.">
+<p><strong>Pregunta 2:</strong> quieres leer lo que escribió el programa que corre dentro del contenedor <code>web</code>. ¿Qué orden usas?</p></div>
+<div class="pregunta" data-repaso="Un programa que no termina" data-correcta="Docker se niega porque está en marcha: hay que apagarlo o usar -f"
+  data-opciones="Lo borra sin preguntar|Docker se niega porque está en marcha: hay que apagarlo o usar -f|Borra también la imagen nginx"
+  data-bien="Correcto. Docker no borra un contenedor encendido y el mensaje de error lo dice. Se apaga con stop o se fuerza con rm -f."
+  data-mal="No. Mira el recorrido: Docker se negó y el error explicaba por qué. Primero se apaga, o se fuerza con -f. La imagen no se toca.">
+<p><strong>Pregunta 3:</strong> el contenedor <code>web</code> está en marcha y escribes <code>docker rm web</code>. ¿Qué pasa?</p></div>
+</div>

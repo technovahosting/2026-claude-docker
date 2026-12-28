@@ -1,0 +1,44 @@
+<h1>Capítulo 5 · Varios contenedores con Compose</h1>
+<p class="cap-info">Capítulo 5 de 8. Unos 3 minutos y medio. Al final hay un examen de tres preguntas que abre la Práctica 2.</p>
+<div class="cap-escuchar"></div>
+<p>Ya sabes hacer tu imagen, abrir un puerto y guardar datos en un volumen. Falta la última pieza: levantar todo junto.</p>
+
+<h2>Un archivo en vez de muchas órdenes</h2>
+<p>Un sistema real son varios contenedores: la aplicación, la base de datos, a veces más. Escribir cada <code>docker run</code> a mano es lento y se olvida.
+<strong>Compose</strong> guarda todo en un archivo, <code>compose.yaml</code>, y lo levanta con <code>docker compose up -d</code>.</p>
+<ul>
+<li>Cada <strong>servicio</strong> del archivo es un contenedor.</li>
+<li>Compose crea una red para ellos. Dentro de esa red se llaman <strong>por su nombre</strong>: la aplicación llega a la base de datos en <code>bd:3306</code>.</li>
+<li>El archivo se guarda con el código. Quien baja el proyecto lo levanta con una orden.</li>
+</ul>
+
+<h2>Levantar y apagar el proyecto</h2>
+<div class="lab" id="t2c"></div>
+
+<div class="pregunta" data-correcta="Se conservan" data-opciones="Se pierden|Se conservan|Depende de la suerte"
+  data-bien="Correcto. down borra contenedores y red. El volumen solo se borra con down -v."
+  data-mal="No. Mira el simulador: después de docker compose down, docker volume ls sigue mostrando el volumen.">
+<p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker compose down</code> (sin más opciones). ¿Qué pasa con los datos de la base?</p></div>
+
+<h2>Qué sigue</h2>
+<p>Aprueba el examen y pasa a la <a href="#practica2">Práctica 2</a>: ocho retos, el último sin panel de ayuda.
+Al resolverlos se abre el <a href="#cap6">capítulo 6 · Trabajar con un agente</a>.</p>
+
+<h2>Examen del capítulo 5</h2>
+<div class="examen" data-cap="cap5" data-sigue="practica2" data-titulo="Práctica 2 · Construir y conectar">
+<div class="pregunta" data-repaso="Un archivo en vez" data-correcta="Un contenedor"
+  data-opciones="Una imagen de Docker Hub|Un contenedor|Un volumen"
+  data-bien="Correcto. Cada servicio de compose.yaml se convierte en un contenedor cuando haces docker compose up."
+  data-mal="No. En Compose, cada servicio del archivo es un contenedor.">
+<p><strong>Pregunta 1:</strong> en <code>compose.yaml</code>, ¿qué es cada servicio?</p></div>
+<div class="pregunta" data-repaso="Un archivo en vez" data-correcta="Por su nombre de servicio: bd:3306"
+  data-opciones="Por la dirección de tu equipo|Por su nombre de servicio: bd:3306|No pueden hablar entre ellos"
+  data-bien="Correcto. Compose crea una red para el proyecto, y dentro de ella cada servicio se encuentra por su nombre."
+  data-mal="No. Compose crea una red propia y dentro de ella los servicios se llaman por su nombre, como bd.">
+<p><strong>Pregunta 2:</strong> dentro de un proyecto de Compose, ¿cómo llega la aplicación a la base de datos?</p></div>
+<div class="pregunta" data-repaso="Levantar y apagar" data-correcta="Borra también los volúmenes: se pierden los datos"
+  data-opciones="Lo mismo que down|Borra también los volúmenes: se pierden los datos|Solo apaga, sin borrar nada"
+  data-bien="Correcto. Con -v se van también los datos. Es la orden que nunca se ejecuta sin pensar."
+  data-mal="No. Mira el final del recorrido: con menos uve el volumen desapareció, y con él los datos de la base.">
+<p><strong>Pregunta 3:</strong> ¿qué hace <code>docker compose down -v</code> que no hace <code>docker compose down</code>?</p></div>
+</div>

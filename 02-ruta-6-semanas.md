@@ -33,34 +33,34 @@ agente sin firmar a ciegas.
 ---
 
 ## Semana 1 — Imágenes y contenedores
-- **Leer (40 min):** [Tema 1](tema1.html) con la narración guiada. [Por qué Docker se atasca](01-por-que-te-atascas.md).
+- **Leer (40 min):** [Capítulos 1 y 2](capitulos/cap1.html) con la narración guiada. [Por qué Docker se atasca](01-por-que-te-atascas.md).
 - **Practicar (1 h):** [Práctica 1](practica1.html), los seis retos. Repítelos al día siguiente sin pistas.
 - **De verdad (2 h):** instala Docker y haz el ejercicio `01-primer-contenedor`.
 - **Listo cuando:** explicas la diferencia entre `run` y `start`, y entre `stop` y `rm`, sin mirar.
 
 ## Semana 2 — Tu propia imagen
-- **Leer (40 min):** [Tema 2](tema2.html), parte 1 (el Dockerfile).
+- **Leer (40 min):** [Capítulo 3](capitulos/cap3.html) (el Dockerfile).
 - **Practicar (1 h):** [Práctica 2](practica2.html), retos 1 a 3.
 - **De verdad (2 h 20 min):** ejercicio `02-tu-imagen`: construir, arrancar, cambiar el código y reconstruir.
 - **Listo cuando:** escribes de memoria un Dockerfile de seis líneas y dices qué hace cada una.
 
 ## Semana 3 — Puertos, datos y Compose
-- **Leer (40 min):** [Tema 2](tema2.html), partes 2 y 3.
+- **Leer (40 min):** [Capítulos 4 y 5](capitulos/cap4.html) (puertos, datos y Compose).
 - **Practicar (1 h):** [Práctica 2](practica2.html), retos 4 a 8. El último es el examen.
 - **De verdad (2 h 20 min):** ejercicio `03-datos-y-compose`: dos servicios, un volumen, apagar y comprobar que los datos siguen.
 - **Listo cuando:** un contenedor se apaga solo y encuentras el motivo en menos de dos minutos.
 
 ## Semana 4 — Trabajar con el agente
-- **Leer (1 h):** [Tema 3](tema3.html).
+- **Leer (1 h):** [Capítulos 6 a 8](capitulos/cap6.html).
 - **Practicar (30 min):** [Práctica 3](practica3.html), los seis casos.
 - **De verdad (2 h 30 min):** ejercicio `04-con-agente`: pedir, leer el plan, aprobar, pedir evidencia y revisar.
 - **Listo cuando:** rechazas una orden del agente y sabes explicarle por qué.
 
 ## Semana 5 — Un sistema tuyo en contenedores
 - Elige un proyecto tuyo pequeño que ya funcione sin Docker.
-- Escribe el `CLAUDE.md` con tus reglas (hay un ejemplo en el Tema 3).
+- Escribe el `CLAUDE.md` con tus reglas (hay un ejemplo en el capítulo 8).
 - Pídele al agente el plan. Corrígelo. Después, que lo haga.
-- Revisa con la lista del Tema 3. Apaga, enciende y comprueba que los datos siguen.
+- Revisa con la lista del capítulo 7. Apaga, enciende y comprueba que los datos siguen.
 - **Listo cuando:** otra persona baja el proyecto y lo levanta con `docker compose up -d` sin preguntarte nada.
 
 ## Semana 6 — El agente en una caja y repaso
@@ -76,4 +76,4 @@ agente sin firmar a ciegas.
 
 ## Si una semana se cae
 No se empieza de nuevo. Se retoma en la misma semana con una sesión de 15 minutos.
-Volver al Tema 1 «para repasar» es justo la trampa de la que se quiere salir.
+Volver al capítulo 1 «para repasar» es justo la trampa de la que se quiere salir.

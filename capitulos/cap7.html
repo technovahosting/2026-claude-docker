@@ -1,0 +1,52 @@
+<h1>Capítulo 7 · Qué aprobar y qué revisar</h1>
+<p class="cap-info">Capítulo 7 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre el capítulo 8.</p>
+<div class="cap-escuchar"></div>
+<p>El agente ya tiene un buen pedido y te mostró su plan. Ahora empieza a pedir permiso para ejecutar órdenes y a escribir archivos.
+Este capítulo es qué mirar en cada caso.</p>
+
+<h2>Qué órdenes aprobar</h2>
+<p>El agente pide permiso antes de ejecutar. No todas las órdenes pesan igual:</p>
+<div class="tabla"><table>
+<tr><th>Tipo</th><th>Ejemplos</th><th>Qué hacer</th></tr>
+<tr><td><strong>Solo miran</strong></td><td><code>docker ps</code>, <code>docker logs</code>, <code>docker images</code>, <code>docker compose ps</code></td><td>Se aprueban sin problema</td></tr>
+<tr><td><strong>Crean</strong></td><td><code>docker build</code>, <code>docker run</code>, <code>docker compose up -d</code></td><td>Leer puertos, volúmenes y variables antes de aprobar</td></tr>
+<tr><td><strong>Borran</strong></td><td><code>docker rm -f</code>, <code>docker compose down -v</code>, <code>docker volume rm</code>, <code>docker system prune</code></td><td>Parar y preguntar: ¿qué datos se pierden?</td></tr>
+<tr><td><strong>Abren la caja</strong></td><td><code>--privileged</code>, <code>-v /var/run/docker.sock:…</code>, <code>-v /:/host</code>, <code>--network host</code></td><td>No aprobar sin entender por qué hacen falta</td></tr>
+<tr><td><strong>Salen de tu equipo</strong></td><td><code>docker push</code>, <code>docker login</code>, despliegues</td><td>Solo si tú lo pediste</td></tr>
+</table></div>
+
+<div class="pregunta" data-correcta="Pregunto qué volúmenes borra y qué hay dentro" data-opciones="La apruebo: es una orden normal de compose|Pregunto qué volúmenes borra y qué hay dentro|La apruebo si es viernes"
+  data-bien="Correcto. down -v borra los volúmenes del proyecto. Si ahí está la base de datos, se pierde."
+  data-mal="No. Recuerda el capítulo 5: la opción -v de down borra los datos.">
+<p><strong>Comprueba que lo entendiste:</strong> el agente quiere ejecutar <code>docker compose down -v</code> «para empezar limpio». ¿Qué haces?</p></div>
+
+<h2>Qué revisar en lo que escribe</h2>
+<p>Un agente escribe un Dockerfile que funciona casi siempre. Que sea <strong>correcto</strong> es otra cosa. Lista corta:</p>
+<ul>
+<li><strong>Versión fija.</strong> <code>FROM php:8.3-apache</code>, no <code>FROM php:latest</code>. Con <code>latest</code>, mañana puede construir otra cosa.</li>
+<li><strong>Orden de los pasos.</strong> Primero las dependencias, después el código. Si no, cada cambio reinstala todo.</li>
+<li><strong>Ningún secreto.</strong> Ni en el Dockerfile, ni en <code>compose.yaml</code>, ni copiado con <code>COPY .env</code>. Debe existir un <code>.dockerignore</code>.</li>
+<li><strong>Datos en volúmenes.</strong> Toda base de datos y toda carpeta de archivos subidos.</li>
+<li><strong>Puertos justos.</strong> Se publica el de la aplicación. El de la base de datos, no.</li>
+<li><strong>Sin ser administrador.</strong> Una línea <code>USER</code> para que el programa no corra como root.</li>
+<li><strong>Lo entiendes.</strong> Si hay una línea que no sabes explicar, pregúntale. Es gratis.</li>
+</ul>
+
+<h2>Examen del capítulo 7</h2>
+<div class="examen" data-cap="cap7" data-sigue="cap8" data-titulo="Capítulo 8 · Evidencia, reglas y cajas">
+<div class="pregunta" data-repaso="Qué órdenes aprobar" data-correcta="docker logs app"
+  data-opciones="docker logs app|docker volume rm datos|docker run --privileged miapp"
+  data-bien="Correcto. logs solo mira: no crea, no borra y no abre nada."
+  data-mal="No. volume rm borra datos y --privileged abre la caja. La que solo mira es docker logs.">
+<p><strong>Pregunta 1:</strong> ¿cuál de estas órdenes puedes aprobar sin problema?</p></div>
+<div class="pregunta" data-repaso="Qué órdenes aprobar" data-correcta="No la apruebo sin entender por qué hace falta"
+  data-opciones="La apruebo: es solo un volumen más|No la apruebo sin entender por qué hace falta|La apruebo si el agente dice que es seguro"
+  data-bien="Correcto. Montar el socket de Docker abre la caja: el contenedor podría manejar todo el Docker de tu equipo."
+  data-mal="No. Mira la tabla: montar /var/run/docker.sock está en «abren la caja». No se aprueba sin entender por qué.">
+<p><strong>Pregunta 2:</strong> el agente propone <code>-v /var/run/docker.sock:/var/run/docker.sock</code>. ¿Qué haces?</p></div>
+<div class="pregunta" data-repaso="Qué revisar en lo que escribe" data-correcta="Pedir una versión fija, como php:8.3-apache"
+  data-opciones="Nada: latest es siempre lo mejor|Pedir una versión fija, como php:8.3-apache|Quitar la línea FROM"
+  data-bien="Correcto. Con latest, mañana el mismo Dockerfile puede construir otra cosa. Una versión fija construye siempre lo mismo."
+  data-mal="No. latest cambia con el tiempo y mañana puede construir otra cosa. La lista pide versión fija.">
+<p><strong>Pregunta 3:</strong> el Dockerfile del agente empieza con <code>FROM php:latest</code>. ¿Qué le pides?</p></div>
+</div>

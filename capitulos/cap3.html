@@ -1,0 +1,55 @@
+<h1>Capítulo 3 · Tu propia imagen</h1>
+<p class="cap-info">Capítulo 3 de 8. Unos 4 minutos. Al final hay un examen de tres preguntas que abre el capítulo 4.</p>
+<div class="cap-escuchar"></div>
+<p class="nota">¿No distingues todavía imagen de contenedor? Vuelve al <a href="#cap1">capítulo 1 · Qué es Docker</a>.</p>
+<p>Hasta ahora usaste imágenes hechas por otros. Un contenedor recién arrancado está <strong>aislado</strong>: nadie entra desde fuera y,
+si lo borras, pierde lo que guardó. Estos tres capítulos son las cuatro piezas que faltan para un sistema real:</p>
+<ul>
+<li>el <strong>Dockerfile</strong>, para hacer tu propia imagen;</li>
+<li>los <strong>puertos</strong>, para entrar desde fuera;</li>
+<li>los <strong>volúmenes</strong>, para que los datos sobrevivan;</li>
+<li><strong>Compose</strong>, para levantar varios contenedores con una sola orden.</li>
+</ul>
+
+<h2>La receta: el Dockerfile</h2>
+<p>Un <strong>Dockerfile</strong> es un archivo de texto con la receta de una imagen. Cada línea es un paso:</p>
+<div class="tabla"><table>
+<tr><th>Línea</th><th>Qué significa</th></tr>
+<tr><td><code>FROM python:3.13-slim</code></td><td>Parte de una imagen que ya trae Python. Nunca se empieza de cero</td></tr>
+<tr><td><code>WORKDIR /app</code></td><td>Trabaja dentro de la carpeta /app de la imagen</td></tr>
+<tr><td><code>COPY requirements.txt .</code></td><td>Copia ese archivo de tu carpeta a la imagen</td></tr>
+<tr><td><code>RUN pip install -r requirements.txt</code></td><td>Ejecuta una orden <strong>al construir</strong>: instala las bibliotecas</td></tr>
+<tr><td><code>COPY . .</code></td><td>Copia el resto de tu programa</td></tr>
+<tr><td><code>EXPOSE 8000</code></td><td>Anota en qué puerto escucha el programa. Es solo una nota: no abre nada</td></tr>
+<tr><td><code>CMD ["python", "app.py"]</code></td><td>La orden que se ejecuta <strong>al arrancar</strong> el contenedor</td></tr>
+</table></div>
+
+<h2>Construir y arrancar</h2>
+<p>La receta se cocina con <code>docker build -t NOMBRE:VERSIÓN .</code> — el punto final significa «con los archivos de esta carpeta».</p>
+<p><img src="graficos/02-dockerfile-a-contenedor.svg" alt="Del Dockerfile a la imagen con build, y de la imagen al contenedor con run"></p>
+<div class="lab" id="t2a"></div>
+
+<div class="pregunta" data-correcta="RUN se ejecuta al construir la imagen; CMD, cada vez que arranca un contenedor"
+  data-opciones="Son lo mismo|RUN se ejecuta al construir la imagen; CMD, cada vez que arranca un contenedor|CMD se ejecuta al construir; RUN, al arrancar"
+  data-bien="Correcto. Instalar va en RUN (una vez, queda guardado en la imagen). Poner en marcha el programa va en CMD."
+  data-mal="No. Mira la tabla: una se ejecuta al construir y la otra al arrancar.">
+<p><strong>Comprueba que lo entendiste:</strong> ¿qué diferencia hay entre <code>RUN</code> y <code>CMD</code>?</p></div>
+
+<h2>Examen del capítulo 3</h2>
+<div class="examen" data-cap="cap3" data-sigue="cap4" data-titulo="Capítulo 4 · Puertos, variables y datos">
+<div class="pregunta" data-repaso="La receta" data-correcta="Un archivo de texto con la receta para hacer una imagen"
+  data-opciones="Un contenedor ya en marcha|Un archivo de texto con la receta para hacer una imagen|Una lista de las imágenes de Docker Hub"
+  data-bien="Correcto. Cada línea del Dockerfile es un paso de la receta, y docker build la convierte en una imagen."
+  data-mal="No. El Dockerfile no se ejecuta solo ni es una lista: es la receta, línea por línea, de una imagen propia.">
+<p><strong>Pregunta 1:</strong> ¿qué es un Dockerfile?</p></div>
+<div class="pregunta" data-repaso="La receta" data-correcta="Solo anota el puerto: no abre nada"
+  data-opciones="Abre el puerto 8000 a todo el mundo|Solo anota el puerto: no abre nada|Instala el programa en el puerto 8000"
+  data-bien="Correcto. EXPOSE es una nota para quien lee el Dockerfile. Para entrar desde fuera hace falta otra cosa, que verás en el capítulo 4."
+  data-mal="No. Mira la tabla: EXPOSE es solo una nota. No abre ningún puerto.">
+<p><strong>Pregunta 2:</strong> ¿qué hace la línea <code>EXPOSE 8000</code>?</p></div>
+<div class="pregunta" data-repaso="Construir y arrancar" data-correcta="Solo crea la imagen: para arrancarla hace falta docker run"
+  data-opciones="Crea la imagen y la arranca|Solo crea la imagen: para arrancarla hace falta docker run|Borra la imagen anterior"
+  data-bien="Correcto. Construir no arranca nada. En el recorrido, la imagen miapp apareció con build y el contenedor solo con run."
+  data-mal="No. Mira el recorrido: después de build había una imagen, pero ningún contenedor hasta usar docker run.">
+<p><strong>Pregunta 3:</strong> ¿qué hace <code>docker build -t miapp:1.0 .</code>?</p></div>
+</div>

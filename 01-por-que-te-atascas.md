@@ -12,7 +12,7 @@ Pero sin la diferencia entre **imagen** (la plantilla) y **contenedor** (la plan
 nada de lo que viene después se entiende.
 
 **Qué hacen los que avanzan:** empiezan por el ciclo de vida más simple (crear, mirar, apagar,
-encender, borrar) hasta que les aburre. Es el [Tema 1](tema1.html).
+encender, borrar) hasta que les aburre. Son los [capítulos 1 y 2](capitulos/cap1.html).
 
 ### 2. No se leen los errores
 Docker casi siempre dice qué pasa: «el nombre ya está en uso», «el puerto ya está ocupado»,
@@ -33,7 +33,7 @@ después: algo falla en el servidor, el agente propone borrar un volumen, y quie
 que ahí estaba la base de datos.
 
 **Qué hacen los que avanzan:** aprenden a mano lo básico y luego usan el agente para ir más rápido,
-no para no saber. Antes de aprobar una orden, **predicen** qué va a hacer. Es el [Tema 3](tema3.html).
+no para no saber. Antes de aprobar una orden, **predicen** qué va a hacer. Son los [capítulos 6 a 8](capitulos/cap6.html).
 
 ### 5. Estudiar a ratos largos y separados
 Tres horas un domingo y nada hasta el domingo siguiente: se olvida casi todo.

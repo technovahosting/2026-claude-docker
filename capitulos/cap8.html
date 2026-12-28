@@ -1,0 +1,61 @@
+<h1>Capítulo 8 · Evidencia, reglas y cajas</h1>
+<p class="cap-info">Capítulo 8 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre la Práctica 3.</p>
+<div class="cap-escuchar"></div>
+<p>Último capítulo. El agente dice que terminó. Aquí ves cómo comprobarlo, cómo dejarle las reglas por escrito y cómo encerrarlo en una caja.</p>
+
+<h2>Pedir evidencia</h2>
+<p>El error más caro con un agente es creerle. No miente a propósito: a veces <strong>da por hecho lo que no comprobó</strong>.</p>
+<ul>
+<li>«Funciona» se demuestra con la salida de <code>docker compose ps</code> y con la respuesta real del servicio.</li>
+<li>«Los datos se conservan» se demuestra apagando, encendiendo y volviendo a mirar.</li>
+<li>«No hay secretos en la imagen» se demuestra con <code>docker history</code> o buscando dentro de la imagen.</li>
+</ul>
+
+<h2>Las reglas, por escrito</h2>
+<p>Claude Code lee un archivo llamado <code>CLAUDE.md</code> en la carpeta del proyecto. Lo que escribas ahí vale para todas las sesiones:</p>
+<pre><code># Reglas de Docker de este proyecto
+- Se levanta con `docker compose up -d`. No uses `docker run` sueltos.
+- Versión fija en cada imagen. Nunca `latest`.
+- Ninguna contraseña en archivos que se suben. Van en `.env` (está en .gitignore).
+- No ejecutes `down -v`, `volume rm` ni `prune` sin preguntarme.
+- Después de cada cambio: levanta, muestra `docker compose ps` y prueba la página de inicio.</code></pre>
+
+<h2>El agente dentro de una caja</h2>
+<p>Hasta aquí el agente usa Docker. También se puede hacer al revés: <strong>meter al agente dentro de una caja</strong>, para que trabaje solo
+sin pedir permiso en cada paso y sin poder tocar el resto de tu equipo.</p>
+<ul>
+<li><strong>La idea:</strong> el agente solo ve la carpeta del proyecto. No ve tu carpeta personal, ni tus claves, ni el Docker de tu equipo.</li>
+<li><strong>Docker Sandboxes</strong> es la herramienta de Docker para esto: arranca el agente en una máquina virtual pequeña con tu proyecto dentro.</li>
+<li><strong>Contenedor de desarrollo:</strong> Claude Code publica una configuración de referencia para trabajar dentro de un contenedor.</li>
+<li><strong>Un contenedor aísla solo lo que no le das.</strong> Si le montas tu carpeta personal o el socket de Docker, la caja ya no protege.</li>
+</ul>
+<p class="nota">Estas herramientas cambian rápido: las órdenes exactas están en la documentación enlazada en <a href="#recursos">Recursos</a>.
+Aquí importa la idea, que no cambia.</p>
+
+<h2>Herramientas para el agente, en contenedores</h2>
+<p>Un agente gana capacidades con <strong>servidores MCP</strong>: programas pequeños que le dan herramientas, como consultar una base de datos o un servicio.
+Docker tiene un catálogo de servidores MCP empaquetados como imágenes. La ventaja es la misma de siempre:
+la herramienta corre aislada y no se instala nada en tu equipo. Y la misma precaución: revisar qué se le da a cada una.</p>
+
+<h2>Qué sigue</h2>
+<p>Aprueba el examen y, en la <a href="#practica3">Práctica 3</a>, revisa seis propuestas de un agente y encuentra el problema de cada una.
+Después, el <a href="#ejercicios">ejercicio 4</a> es hacerlo de verdad con un proyecto.</p>
+
+<h2>Examen del capítulo 8</h2>
+<div class="examen" data-cap="cap8" data-sigue="practica3" data-titulo="Práctica 3 · Revisa al agente">
+<div class="pregunta" data-repaso="Pedir evidencia" data-correcta="Le pido la salida de docker compose ps y la respuesta real del servicio"
+  data-opciones="Le creo: no miente a propósito|Le pido la salida de docker compose ps y la respuesta real del servicio|Le pido que lo repita más fuerte"
+  data-bien="Correcto. No miente a propósito, pero a veces da por hecho lo que no comprobó. La evidencia es la salida real."
+  data-mal="No. El error más caro es creerle. «Funciona» se demuestra con la salida de las órdenes y la respuesta del servicio.">
+<p><strong>Pregunta 1:</strong> el agente dice «ya funciona». ¿Qué haces?</p></div>
+<div class="pregunta" data-repaso="Las reglas, por escrito" data-correcta="En el archivo CLAUDE.md de la carpeta del proyecto"
+  data-opciones="En el archivo CLAUDE.md de la carpeta del proyecto|Dentro del Dockerfile|En cada mensaje, porque no recuerda nada"
+  data-bien="Correcto. Claude Code lee CLAUDE.md al empezar, así que esas reglas valen para todas las sesiones."
+  data-mal="No. Las reglas que deben valer siempre se escriben en CLAUDE.md, en la carpeta del proyecto.">
+<p><strong>Pregunta 2:</strong> quieres que el agente nunca ejecute <code>down -v</code> sin preguntarte, en ninguna sesión. ¿Dónde lo escribes?</p></div>
+<div class="pregunta" data-repaso="El agente dentro de una caja" data-correcta="No: un contenedor aísla solo lo que no le das"
+  data-opciones="Sí: dentro de un contenedor todo es seguro|No: un contenedor aísla solo lo que no le das|Sí, si la imagen tiene versión fija"
+  data-bien="Correcto. Si le montas tu carpeta personal o el socket de Docker, la caja ya no protege."
+  data-mal="No. Un contenedor aísla solo lo que no le das. Con tu carpeta personal montada, el agente la puede tocar.">
+<p><strong>Pregunta 3:</strong> metes al agente en un contenedor, pero le montas tu carpeta personal. ¿Sigue protegido el resto de tu equipo?</p></div>
+</div>

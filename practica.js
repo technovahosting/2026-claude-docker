@@ -1,9 +1,9 @@
-// Prácticas: retos para comprobar lo aprendido antes de pasar al tema siguiente.
+// Prácticas: retos para comprobar lo aprendido antes de pasar al capítulo siguiente.
 // Dos tipos de reto:
 //  - de terminal: hay un estado de partida, unas metas y un máximo de órdenes. Se escribe en la terminal simulada.
 //  - de revisión ("revisa al agente"): se muestra lo que propuso un agente y hay que encontrar el problema.
 // Lo resuelto se guarda en el navegador ("docker-practica"); al completar una práctica se abre
-// el tema que depende de ella (ver REQUISITOS en generar_html.py).
+// el capítulo que depende de ella (ver REQUISITOS en generar_html.py).
 (function () {
   const S = typeof module !== "undefined" ? require("./terminal.js") : window.labDocker;
   if (!S) return;
@@ -26,7 +26,7 @@
   const puerto = (e, n, p) => !!cont(e, n) && cont(e, n).puertos.includes(p);
 
   const MODULOS = [
-    { id: "practica1", raiz: "reto1", abre: "tema2", abreTitulo: "Tema 2 · Construir y conectar", retos: [
+    { id: "practica1", raiz: "reto1", abre: "cap3", abreTitulo: "Capítulo 3 · Tu propia imagen", retos: [
       { id: "p1-1", titulo: "Trae una imagen", mision: "Descarga la imagen de nginx. No arranques nada todavía.",
         metas: [{ texto: "imagen nginx guardada", ok: e => tieneImagen(e, "nginx") }, { texto: "ningún contenedor", ok: e => !e.contenedores.length }],
         max: 1, solucion: ["docker pull nginx"], pista: "Traer una imagen sin ejecutarla es «tirar» de ella: en inglés, pull.",
@@ -55,7 +55,7 @@
         max: 2, solucion: ["docker rm web", "docker rmi nginx"], pista: "El orden importa: una imagen no se puede borrar mientras exista un contenedor que salió de ella.",
         bien: "Primero el contenedor, después la imagen. El error te lo habría dicho." },
     ] },
-    { id: "practica2", raiz: "reto2", abre: "tema3", abreTitulo: "Tema 3 · Docker con un agente", retos: [
+    { id: "practica2", raiz: "reto2", abre: "cap6", abreTitulo: "Capítulo 6 · Trabajar con un agente", retos: [
       { id: "p2-1", titulo: "Tu primera imagen", carpeta: CARPETA, mision: "En la carpeta hay un Dockerfile. Construye con él una imagen llamada miapp, versión 1.0.",
         metas: [{ texto: "imagen miapp:1.0", ok: e => tieneImagen(e, "miapp:1.0") }],
         max: 1, solucion: ["docker build -t miapp:1.0 ."], pista: "La orden lleva -t con el nombre y la versión, y termina con un punto: «esta carpeta».",

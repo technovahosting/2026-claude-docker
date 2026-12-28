@@ -19,13 +19,13 @@ Abre `Dockerfile.revisar`. Tiene cinco problemas. Escríbelos en un papel **ante
 
 - Lee el plan entero. Si algo no cumple tus condiciones, dilo ahora: corregir un plan es más barato que corregir archivos.
 - Cuando empiece a pedir permiso para ejecutar órdenes, **lee cada una y predice qué hará** antes de aprobar.
-- Usa la tabla «Qué órdenes aprobar» del Tema 3.
+- Usa la tabla «Qué órdenes aprobar» del capítulo 7.
 
 ## Parte 4 · Pedir evidencia y revisar (50 min)
 
 1. Que te enseñe `docker compose ps` y la respuesta real de la página.
 2. Que añada una nota, haga `down` y `up -d`, y demuestre que la nota sigue.
-3. Revisa tú los archivos con la lista del Tema 3.
+3. Revisa tú los archivos con la lista del capítulo 7.
 4. Pasa la revisión automática desde la carpeta del curso:
 
 ```

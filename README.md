@@ -6,9 +6,11 @@ La idea: **primero las órdenes a mano, después dirigir al agente**.
 
 **Versión web, más cómoda de leer:** <https://technovahosting.github.io/2026-claude-docker/>
 
-**Tema 1 · Desde cero** (imagen, contenedor y su ciclo de vida, en una terminal simulada): <https://technovahosting.github.io/2026-claude-docker/#tema1>
+**Capítulo 1 · Qué es Docker** (imagen y contenedor, en una terminal simulada): <https://technovahosting.github.io/2026-claude-docker/#cap1>
 
-No hace falta instalar nada para empezar: los temas traen una **terminal simulada** que responde como Docker
+El curso va en **8 capítulos de unos 4 minutos**, cada uno con narración grabada y botón de música de fondo. Cada capítulo termina con un **examen de tres preguntas**: el siguiente no se abre hasta acertarlas todas, y si fallas una, un botón te lleva a repasar la parte que lo explica. Entre bloques de capítulos hay una práctica con retos.
+
+No hace falta instalar nada para empezar: los capítulos traen una **terminal simulada** que responde como Docker
 y funciona también en el celular.
 
 ![Las seis semanas de la ruta](graficos/05-ruta.svg)
@@ -31,19 +33,19 @@ El detalle, con el reparto entre leer y practicar, está en [02-ruta-6-semanas.m
 
 ## Empieza aquí (20 minutos)
 
-1. Abre el [Tema 1](tema1.html) y pulsa **▶ Narración guiada**: una voz lee la página y ejecuta las órdenes sola.
-2. Repite tú las mismas órdenes en la terminal simulada.
-3. Haz los dos primeros retos de la [Práctica 1](practica1.html).
+1. Abre el [capítulo 1](capitulos/cap1.html) y pulsa **▶ Escuchar el capítulo**: una voz lee la página y ejecuta las órdenes sola.
+2. Repite tú las mismas órdenes en la terminal simulada y aprueba el examen del final.
+3. Sigue con el [capítulo 2](capitulos/cap2.html) y los primeros retos de la [Práctica 1](practica1.html).
 
 ## Contenido
 
 | Archivo | Para qué |
 |---|---|
-| [tema1.html](tema1.html) | Tema 1: imagen, contenedor y las ocho órdenes básicas |
-| [practica1.html](practica1.html) | Práctica 1: seis retos. Al resolverlos se abre el Tema 2 |
-| [tema2.html](tema2.html) | Tema 2: Dockerfile, puertos, volúmenes y Compose |
-| [practica2.html](practica2.html) | Práctica 2: ocho retos, el último sin ayuda. Abre el Tema 3 |
-| [tema3.html](tema3.html) | Tema 3: pedir, aprobar, pedir evidencia y revisar lo que hace un agente |
+| [capitulos/cap1.html](capitulos/cap1.html) y [cap2](capitulos/cap2.html) | Capítulos 1 y 2: imagen, contenedor y las ocho órdenes básicas |
+| [practica1.html](practica1.html) | Práctica 1: seis retos. Al resolverlos se abre el capítulo 3 |
+| [cap3](capitulos/cap3.html), [cap4](capitulos/cap4.html) y [cap5](capitulos/cap5.html) | Capítulos 3 a 5: Dockerfile, puertos, volúmenes y Compose |
+| [practica2.html](practica2.html) | Práctica 2: ocho retos, el último sin ayuda. Abre el capítulo 6 |
+| [cap6](capitulos/cap6.html), [cap7](capitulos/cap7.html) y [cap8](capitulos/cap8.html) | Capítulos 6 a 8: pedir, aprobar, pedir evidencia y revisar lo que hace un agente |
 | [practica3.html](practica3.html) | Práctica 3: seis propuestas de un agente con un problema dentro |
 | [01-por-que-te-atascas.md](01-por-que-te-atascas.md) | Por qué casi todos se atascan con Docker, y qué hacen distinto los que avanzan |
 | [02-ruta-6-semanas.md](02-ruta-6-semanas.md) | El plan semana a semana y la carga horaria |
@@ -78,7 +80,7 @@ El detalle, con el reparto entre leer y practicar, está en [02-ruta-6-semanas.m
 
 ## Qué es de verdad y qué es simulado
 
-- La terminal de los temas y de las prácticas es un **simulador**: imita las respuestas de Docker para las órdenes
+- La terminal de los capítulos y de las prácticas es un **simulador**: imita las respuestas de Docker para las órdenes
   básicas. No ejecuta nada en tu equipo.
 - Los [ejercicios](ejercicios/) usan **Docker de verdad**. Necesitas instalarlo (el ejercicio 1 dice cómo).
 
