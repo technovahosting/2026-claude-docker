@@ -53,3 +53,12 @@ python generar_audio.py       # opcional: graba la narración (envía el texto a
 - El diseño debe verse bien en celular (menú arriba, narración fija abajo) y en modo claro y oscuro.
 - Probar antes de publicar: Chrome sin ventana (`--headless=new --dump-dom`) con un guion de prueba sobre una copia de `index.html`.
 - Los ejercicios 1 a 3 necesitan Docker en marcha para comprobarse; el comprobador no crea ni borra nada.
+
+## Perfil del estudiante (`perfil.js`)
+
+`perfil.js` es el mismo archivo en todos los cursos (cuántica, Docker, Agentes, Laravel, Next.js, Rust e inglés).
+La primera vez pregunta nombre, correo y trato (masculino, femenino o neutro) y lo guarda **solo en el
+navegador** (`localStorage` "cursos-perfil", compartido por todos los cursos del sitio); no se envía a ningún lado.
+`capitulos.js` lo usa para hablar al estudiante por su nombre ("¡Capítulo aprobado, David!") y para el botón
+"Mi progreso" (resumen para copiar o enviar al correo o por WhatsApp). La narración grabada no dice el nombre:
+es la misma para todos. Si se cambia `perfil.js`, copiarlo igual a todos los cursos.
