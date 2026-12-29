@@ -1,5 +1,5 @@
 <h1>Capítulo 6 · Trabajar con un agente</h1>
-<p class="cap-info">Capítulo 6 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre el capítulo 7.</p>
+<p class="cap-info">Capítulo 6 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre el capítulo 7.</p>
 <div class="cap-escuchar"></div>
 <p>Un <strong>agente de programación</strong> (aquí se usa Claude Code) es un programa de inteligencia artificial que no solo responde:
 <strong>lee tus archivos, escribe otros y ejecuta órdenes en la terminal</strong>. Con Docker eso cambia mucho el trabajo:
@@ -33,6 +33,26 @@ Antes de escribir nada, lee el proyecto y dime tu plan. Condiciones: versión fi
 Al terminar, levántalo y enséñame la salida de <code>docker compose ps</code> y la respuesta de la página de inicio.»</p></blockquote>
 <p>El pedido bueno tiene cuatro partes: <strong>contexto</strong>, <strong>objetivo</strong>, <strong>condiciones</strong> y <strong>cómo se comprueba</strong>.</p>
 <div class="orden"><button type="button" data-copiar="Lee este proyecto y dime, sin cambiar nada todavía, qué haría falta para levantarlo con docker compose: qué servicios, qué imágenes con su versión, qué puertos, qué datos necesitan volumen y qué secretos hay. Espera mi visto bueno antes de escribir archivos.">Copiar un pedido para empezar</button></div>
+
+<h2>Cuando el agente se equivoca</h2>
+<p>Se va a equivocar, igual que una persona. Lo que cambia el resultado es cómo se lo cuentas:</p>
+<ul>
+<li><strong>Pega el error completo.</strong> «No funciona» no le dice nada. El mensaje de Docker o la salida de <code>docker logs</code>, sí.</li>
+<li><strong>Pide la causa antes del arreglo.</strong> «Explícame por qué falla antes de cambiar nada.» Así ves si entendió el problema o va a probar a ciegas.</li>
+<li><strong>Corta los círculos.</strong> Si lleva dos o tres intentos con el mismo error, para. Pídele un plan nuevo o mira tú los registros.</li>
+</ul>
+
+<h2>Tres errores al empezar</h2>
+<ul>
+<li><strong>Aprobar «siempre» desde el primer día.</strong> Primero aprueba una a una. Cuando conozcas qué órdenes usa, decide cuáles dejar libres.</li>
+<li><strong>Pedir todo a la vez.</strong> «Dockeriza, despliega y añade pruebas» da un resultado que no puedes revisar. Un objetivo por pedido.</li>
+<li><strong>Dejarlo solo mucho rato sin mirar.</strong> Revisa cada paso del ciclo. Diez minutos de revisión ahorran una tarde de arreglos.</li>
+</ul>
+
+<h2>Dónde abrir el agente</h2>
+<p>El agente trabaja en la carpeta donde lo abres, y desde ahí puede leer cualquier archivo, también un <code>.env</code> con contraseñas.
+Lo que lee pasa a formar parte de la conversación. Por eso se abre <strong>en la carpeta del proyecto</strong>, nunca en tu carpeta personal ni en la raíz del disco.
+Y en esa carpeta no se dejan claves que el agente no necesite ver.</p>
 
 <h2>Examen del capítulo 6</h2>
 <div class="examen" data-cap="cap6" data-sigue="cap7" data-titulo="Capítulo 7 · Qué aprobar y qué revisar">

@@ -1,5 +1,5 @@
 <h1>Capítulo 1 · Qué es Docker</h1>
-<p class="cap-info">Capítulo 1 de 8. Unos 4 minutos. Al final hay un examen de tres preguntas que abre el capítulo 2.</p>
+<p class="cap-info">Capítulo 1 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre el capítulo 2.</p>
 <div class="cap-escuchar"></div>
 <p>Para empezar <strong>no hace falta saber de servidores ni de Linux</strong>. Hace falta saber abrir una terminal y escribir una orden.
 Tampoco hace falta instalar nada todavía: en esta página hay una <strong>terminal simulada</strong>. Responde como Docker, pero no toca tu equipo.</p>
@@ -33,6 +33,18 @@ No se borra: queda apagado. Por eso <code>docker ps</code> no lo muestra y <code
   data-bien="Correcto. Cada docker run crea un contenedor nuevo. La imagen, en cambio, sigue siendo una sola."
   data-mal="No. Pruébalo arriba: pulsa dos veces docker run hello-world y después docker ps -a.">
 <p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker run hello-world</code> dos veces. ¿Cuántos contenedores hay después?</p></div>
+
+<h2>Contenedor no es lo mismo que máquina virtual</h2>
+<p>Quizá conoces las <strong>máquinas virtuales</strong>, como VirtualBox. Una máquina virtual imita un equipo entero, con su propio sistema operativo dentro.
+Por eso tarda en arrancar y ocupa varios gigabytes.</p>
+<p>Un contenedor no trae un sistema operativo completo. <strong>Usa el núcleo del sistema de tu equipo</strong> y solo lleva el programa y sus bibliotecas.
+Por eso arranca en uno o dos segundos y ocupa mucho menos.</p>
+<p>La mayoría de las imágenes son de Linux. En Windows y en Mac, Docker Desktop arranca por detrás una pequeña máquina Linux para ellas.
+No la ves ni la manejas: escribes las mismas órdenes en cualquier sistema.</p>
+
+<h2>Un error de principiante</h2>
+<p>Creer que <code>docker run</code> vuelve a abrir el mismo contenedor. No: <strong>cada <code>docker run</code> crea uno nuevo</strong>.
+Si lo ejecutas diez veces, tienes diez contenedores apagados ocupando sitio. Para encender uno que ya existe hay otra orden, y la verás en el capítulo 2.</p>
 
 <h2>Examen del capítulo 1</h2>
 <div class="examen" data-cap="cap1" data-sigue="cap2" data-titulo="Capítulo 2 · El ciclo de vida">

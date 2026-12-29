@@ -8,7 +8,7 @@ La idea: **primero las órdenes a mano, después dirigir al agente**.
 
 **Capítulo 1 · Qué es Docker** (imagen y contenedor, en una terminal simulada): <https://technovahosting.github.io/2026-claude-docker/#cap1>
 
-El curso va en **8 capítulos de unos 4 minutos**, cada uno con narración grabada y botón de música de fondo. Cada capítulo termina con un **examen de tres preguntas**: el siguiente no se abre hasta acertarlas todas, y si fallas una, un botón te lleva a repasar la parte que lo explica. Entre bloques de capítulos hay una práctica con retos.
+El curso va en **8 capítulos de unos 5 minutos**, cada uno con narración grabada y botón de música de fondo. Cada capítulo termina con un **examen de tres preguntas**: el siguiente no se abre hasta acertarlas todas, y si fallas una, un botón te lleva a repasar la parte que lo explica. Entre bloques de capítulos hay una práctica con retos.
 
 No hace falta instalar nada para empezar: los capítulos traen una **terminal simulada** que responde como Docker
 y funciona también en el celular.

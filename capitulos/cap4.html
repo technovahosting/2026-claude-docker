@@ -1,5 +1,5 @@
 <h1>Capítulo 4 · Puertos, variables y datos</h1>
-<p class="cap-info">Capítulo 4 de 8. Unos 4 minutos y medio. Al final hay un examen de tres preguntas que abre el capítulo 5.</p>
+<p class="cap-info">Capítulo 4 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre el capítulo 5.</p>
 <div class="cap-escuchar"></div>
 <p>En el capítulo 3 tu programa quedó en marcha, pero encerrado: desde el navegador no se podía entrar. Aquí lo conectas con el mundo.</p>
 
@@ -19,6 +19,12 @@
 <h2>Regla para diagnosticar</h2>
 <p>Si un contenedor no está, mira <code>docker ps -a</code>. Si está apagado, mira <code>docker logs</code>.
 Con <code>-d</code> Docker no te avisa de que el programa falló: solo te da un identificador.</p>
+
+<h2>Volumen o carpeta de tu equipo</h2>
+<p>Con <code>-v</code> se pueden montar dos cosas distintas. Si a la izquierda va un nombre, como <code>datos</code>, es un <strong>volumen</strong>: Docker lo guarda donde quiere y lo lista <code>docker volume ls</code>.
+Es lo indicado para una base de datos.</p>
+<p>Si a la izquierda va una ruta, como <code>/home/usuario/web</code>, es <strong>una carpeta de tu equipo</strong>. El contenedor ve tus archivos tal cual, y si los cambias, lo nota al momento.
+Es cómodo para programar, pero el contenedor también puede cambiarlos o borrarlos. Por eso se monta solo la carpeta que hace falta.</p>
 
 <h2>Examen del capítulo 4</h2>
 <div class="examen" data-cap="cap4" data-sigue="cap5" data-titulo="Capítulo 5 · Varios contenedores con Compose">

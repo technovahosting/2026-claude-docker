@@ -1,5 +1,5 @@
 <h1>Capítulo 5 · Varios contenedores con Compose</h1>
-<p class="cap-info">Capítulo 5 de 8. Unos 3 minutos y medio. Al final hay un examen de tres preguntas que abre la Práctica 2.</p>
+<p class="cap-info">Capítulo 5 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre la Práctica 2.</p>
 <div class="cap-escuchar"></div>
 <p>Ya sabes hacer tu imagen, abrir un puerto y guardar datos en un volumen. Falta la última pieza: levantar todo junto.</p>
 
@@ -19,6 +19,20 @@
   data-bien="Correcto. down borra contenedores y red. El volumen solo se borra con down -v."
   data-mal="No. Mira el simulador: después de docker compose down, docker volume ls sigue mostrando el volumen.">
 <p><strong>Comprueba que lo entendiste:</strong> ejecutas <code>docker compose down</code> (sin más opciones). ¿Qué pasa con los datos de la base?</p></div>
+
+<h2>Cómo se lee el compose.yaml</h2>
+<p>El archivo que mostró <code>cat compose.yaml</code> en el recorrido dice lo mismo que las opciones de <code>docker run</code>, pero escrito una vez:</p>
+<ul>
+<li><code>build: .</code> construye la imagen con el Dockerfile de esta carpeta, como <code>docker build</code>. <code>image: mysql:8.4</code>, en cambio, usa una imagen ya hecha.</li>
+<li><code>ports</code> es lo mismo que <code>-p</code>, <code>environment</code> es <code>-e</code> y <code>volumes</code> es <code>-v</code>. Las reglas no cambian: primero lo de fuera, después lo de dentro.</li>
+<li>El bloque <code>volumes</code> del final declara el volumen <code>datos</code>, para que Compose lo cree.</li>
+<li><code>${CLAVE_BD}</code> no es la contraseña: Compose la lee de un archivo <code>.env</code> en la misma carpeta, que no se sube al repositorio.</li>
+</ul>
+
+<h2>Un malentendido con depends_on</h2>
+<p><code>depends_on</code> hace que la base de datos <strong>arranque antes</strong> que la aplicación. Pero no espera a que esté lista para recibir conexiones.
+Una base de datos tarda unos segundos en prepararse, y la aplicación puede fallar al primer intento.
+Si pasa, <code>docker compose logs web</code> lo muestra. La solución es que la aplicación reintente la conexión, o pedirle a Compose que espere a que la base responda.</p>
 
 <h2>Qué sigue</h2>
 <p>Aprueba el examen y pasa a la <a href="#practica2">Práctica 2</a>: ocho retos, el último sin panel de ayuda.

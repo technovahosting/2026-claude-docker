@@ -1,5 +1,5 @@
 <h1>Capítulo 7 · Qué aprobar y qué revisar</h1>
-<p class="cap-info">Capítulo 7 de 8. Unos 3 minutos. Al final hay un examen de tres preguntas que abre el capítulo 8.</p>
+<p class="cap-info">Capítulo 7 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre el capítulo 8.</p>
 <div class="cap-escuchar"></div>
 <p>El agente ya tiene un buen pedido y te mostró su plan. Ahora empieza a pedir permiso para ejecutar órdenes y a escribir archivos.
 Este capítulo es qué mirar en cada caso.</p>
@@ -31,6 +31,20 @@ Este capítulo es qué mirar en cada caso.</p>
 <li><strong>Sin ser administrador.</strong> Una línea <code>USER</code> para que el programa no corra como root.</li>
 <li><strong>Lo entiendes.</strong> Si hay una línea que no sabes explicar, pregúntale. Es gratis.</li>
 </ul>
+
+<h2>Una orden, leída por partes</h2>
+<p>El agente pide permiso para esta orden: <code>docker run -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=1234 mysql</code>. Funciona. Pero léela por partes:</p>
+<ul>
+<li><code>-p 3306:3306</code> publica la base de datos hacia fuera de tu equipo. Si solo la usa tu aplicación, no hace falta publicarla.
+Y si de verdad hace falta, <code>-p 127.0.0.1:3306:3306</code> la deja visible solo para tu propio equipo.</li>
+<li><code>-e MYSQL_ROOT_PASSWORD=1234</code> deja una contraseña débil escrita en la orden. Queda en el historial de la terminal y se ve con <code>docker inspect</code>.</li>
+<li><code>mysql</code> sin versión es <code>mysql:latest</code>: mañana puede bajar otra.</li>
+<li>No hay <code>-v</code>: al borrar el contenedor, se pierden los datos.</li>
+</ul>
+<p>Cuatro problemas en una línea que «funciona». No hace falta saberlo todo: basta con leer cada opción y preguntar por la que no entiendas.</p>
+
+<p>Un <code>compose.yaml</code> se revisa igual: <code>ports</code>, <code>environment</code> y <code>volumes</code> son las mismas opciones <code>-p</code>, <code>-e</code> y <code>-v</code>, escritas en un archivo.
+Las mismas cuatro preguntas valen para cada servicio.</p>
 
 <h2>Examen del capítulo 7</h2>
 <div class="examen" data-cap="cap7" data-sigue="cap8" data-titulo="Capítulo 8 · Evidencia, reglas y cajas">

@@ -1,5 +1,5 @@
 <h1>Capítulo 2 · El ciclo de vida</h1>
-<p class="cap-info">Capítulo 2 de 8. Unos 4 minutos y medio. Al final hay un examen de tres preguntas que abre la Práctica 1.</p>
+<p class="cap-info">Capítulo 2 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre la Práctica 1.</p>
 <div class="cap-escuchar"></div>
 <p>En el capítulo 1 viste un contenedor que saluda y se apaga. Aquí verás uno que se queda en marcha, y todo lo que se le puede hacer:
 mirarlo, leer lo que escribe, apagarlo, encenderlo y borrarlo.</p>
@@ -30,6 +30,13 @@ mirarlo, leer lo que escribe, apagarlo, encenderlo y borrarlo.</p>
   data-bien="Correcto. start enciende el contenedor que ya existe. run crearía uno nuevo, y con ese nombre daría error."
   data-mal="No. run siempre crea un contenedor nuevo: el nombre web ya está ocupado. Para encender uno que existe se usa otra orden.">
 <p><strong>Otra:</strong> el contenedor <code>web</code> existe y está detenido. ¿Con qué orden lo enciendes?</p></div>
+
+<h2>Nombre o identificador</h2>
+<p>Cada contenedor tiene además un <strong>identificador</strong>: una ristra larga de letras y números que aparece en la primera columna de <code>docker ps</code>.
+En todas las órdenes de la tabla sirve el nombre o el identificador. Del identificador basta con escribir los primeros caracteres, si no se repiten.
+Por eso conviene poner nombre: <code>web</code> se recuerda; un identificador, no.</p>
+<p>Y un detalle al borrar: <code>docker rmi</code> se niega a borrar una imagen si algún contenedor la usa, <strong>aunque esté apagado</strong>.
+Primero se borra el contenedor y después la imagen.</p>
 
 <h2>Dónde entra el agente</h2>
 <p>Un agente de programación, como Claude Code, puede escribir estas órdenes por ti. Pero tú eres quien aprueba cada una.

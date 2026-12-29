@@ -16,7 +16,7 @@ a mano: se cambia la fuente y se vuelve a generar.
 | Fuente | Qué es |
 |---|---|
 | `README.md`, `01-…md` a `04-…md`, `progreso.md` | Páginas de texto (Markdown) |
-| `capitulos/cap1.html` a `cap8.html` | Capítulos de unos 4 minutos de narración (fragmentos HTML). Cada uno empieza con `<h1>`, `<p class="cap-info">` y `<div class="cap-escuchar"></div>` (botones Escuchar y Música) y termina en `<div class="examen" data-cap data-sigue data-titulo>` con tres `.pregunta` (`data-correcta`, `data-opciones`, `data-bien`, `data-mal`, `data-repaso` = inicio de un título de ese capítulo). Antes eran `tema1-3.html`: `ALIAS` en `generar_html.py` redirige `#tema1`→`#cap1`, `#tema2`→`#cap3`, `#tema3`→`#cap6` |
+| `capitulos/cap1.html` a `cap8.html` | Capítulos de unos 5 minutos de narración (fragmentos HTML). Cada uno empieza con `<h1>`, `<p class="cap-info">` y `<div class="cap-escuchar"></div>` (botones Escuchar y Música) y termina en `<div class="examen" data-cap data-sigue data-titulo>` con tres `.pregunta` (`data-correcta`, `data-opciones`, `data-bien`, `data-mal`, `data-repaso` = inicio de un título de ese capítulo). Antes eran `tema1-3.html`: `ALIAS` en `generar_html.py` redirige `#tema1`→`#cap1`, `#tema2`→`#cap3`, `#tema3`→`#cap6` |
 | `estilos.html` | Estilos de las terminales, los retos y las preguntas (comunes a capítulos y prácticas) |
 | `capitulos.js` | Exámenes: al acertar las tres preguntas guarda el capítulo como aprobado en `docker-practica` (la misma clave que las prácticas; los candados de la plantilla la leen) y abre el siguiente. Al fallar, botones «Repasar» y «Escucharlo otra vez». Es el mismo archivo en todos los cursos: copiarlo de `2026-claude-agentes`, no editarlo aquí |
 | `terminal.js` | Simulador de Docker (`ejecutar(estado, línea)`: función pura, probable con Node), la terminal en pantalla, los recorridos guiados de cada capítulo y las preguntas (las arma y dispara el evento `respuesta` que escucha `capitulos.js`) |
@@ -40,7 +40,7 @@ python generar_audio.py       # opcional: graba la narración (envía el texto a
 
 - Después de cambiar algo: `python generar_html.py` y subir también `index.html`.
 - Añadir una página: agregarla a `PAGINAS` en `generar_html.py` (y a `REQUISITOS` si va en la cadena).
-- Capítulos: de 3 a 4,5 minutos de narración grabada (máximo ~5). Tras cambiar un capítulo, `python generar_audio.py` y mirar la duración que imprime; si pasa de 5 minutos, partirlo.
+- Capítulos: unos 5 minutos de narración grabada (de 4,5 a 5,5). Tras cambiar un capítulo, `python generar_audio.py` y mirar la duración que imprime; si pasa de 6 minutos, partirlo; si queda corto, ampliar la explicación.
 - Cada simulador va en el capítulo cuyo texto lo explica; cada `id` que usa `terminal.js` debe existir una sola vez.
 - Preguntas de examen: en español claro, que se respondan con ese capítulo solo, de entender y no de memoria.
 - Añadir o cambiar un reto: editar `MODULOS` en `practica.js` y pasar `node probar.js`.

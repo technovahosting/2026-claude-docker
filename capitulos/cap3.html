@@ -1,5 +1,5 @@
 <h1>Capítulo 3 · Tu propia imagen</h1>
-<p class="cap-info">Capítulo 3 de 8. Unos 4 minutos. Al final hay un examen de tres preguntas que abre el capítulo 4.</p>
+<p class="cap-info">Capítulo 3 de 8. Unos 5 minutos. Al final hay un examen de tres preguntas que abre el capítulo 4.</p>
 <div class="cap-escuchar"></div>
 <p class="nota">¿No distingues todavía imagen de contenedor? Vuelve al <a href="#cap1">capítulo 1 · Qué es Docker</a>.</p>
 <p>Hasta ahora usaste imágenes hechas por otros. Un contenedor recién arrancado está <strong>aislado</strong>: nadie entra desde fuera y,
@@ -34,6 +34,21 @@ si lo borras, pierde lo que guardó. Estos tres capítulos son las cuatro piezas
   data-bien="Correcto. Instalar va en RUN (una vez, queda guardado en la imagen). Poner en marcha el programa va en CMD."
   data-mal="No. Mira la tabla: una se ejecuta al construir y la otra al arrancar.">
 <p><strong>Comprueba que lo entendiste:</strong> ¿qué diferencia hay entre <code>RUN</code> y <code>CMD</code>?</p></div>
+
+<h2>Por qué importa el orden de las líneas</h2>
+<p>Cada línea del Dockerfile deja una <strong>capa</strong> guardada. Al construir otra vez, Docker reutiliza las capas que no cambiaron y solo rehace desde la primera que cambió.
+A eso se le llama la <strong>caché</strong>.</p>
+<p>Por eso la receta copia primero <code>requirements.txt</code>, instala, y solo después copia el resto del programa.
+Si cambias una línea de tu código, Docker reutiliza la instalación y construye en segundos.
+Si copiaras todo al principio, cada cambio pequeño volvería a instalar todas las bibliotecas.</p>
+
+<h2>Tres descuidos comunes</h2>
+<ul>
+<li><strong>Olvidar el punto final</strong> de <code>docker build</code>. Sin él, Docker no sabe con qué carpeta construir y responde que falta un argumento.</li>
+<li><strong>No poner versión</strong> en <code>-t</code>. Si escribes solo <code>-t miapp</code>, Docker la llama <code>miapp:latest</code>, y cada construcción pisa a la anterior.</li>
+<li><strong>Copiar de más.</strong> <code>COPY . .</code> copia toda la carpeta. Un archivo <code>.dockerignore</code>, que funciona como <code>.gitignore</code>,
+deja fuera lo que no debe entrar en la imagen: el archivo <code>.env</code> con contraseñas, la carpeta <code>.git</code> o bibliotecas ya descargadas.</li>
+</ul>
 
 <h2>Examen del capítulo 3</h2>
 <div class="examen" data-cap="cap3" data-sigue="cap4" data-titulo="Capítulo 4 · Puertos, variables y datos">
